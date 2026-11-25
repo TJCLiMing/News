@@ -66,7 +66,7 @@ for mid, c in [('ab', BLUE), ('ag', GREEN), ('ao', GOLD), ('ay', GRAY)]:
 add('</defs>')
 add(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#fbfbfd" stroke="#d7dae0" rx="8"/>')
 add('<text x="30" y="40" font-size="20" font-weight="700" fill="#1a1d24">黎明教會整合平台 liming-tjc.org：資料流程</text>')
-add('<text x="30" y="63" font-size="13" fill="#5c6270">六個畫面：首頁、安排表單頁、相簿、報告事項、代禱事項維護、海報年度總覽　｜　'
+add('<text x="30" y="63" font-size="13" fill="#5c6270">六個畫面：整合平台首頁、月份安排表單頁、活動相簿、報告事項、代禱事項維護頁、年度海報總覽　｜　'
     '藍＝海報與安排表　綠＝相簿　金＝報告事項（簡報、代禱）　灰＝統計、設定、暫存</text>')
 add('<text x="30" y="88" font-size="13" font-weight="700" fill="#1a1d24">怎麼看：</text>')
 add('<text x="92" y="88" font-size="13" fill="#5c6270"><tspan font-weight="700" fill="#1a1d24">順著箭頭看（左 → 右）：</tspan>'
@@ -91,7 +91,7 @@ box('A設定', 'A', AX, 120, AW, 'GAS 設定（指令碼屬性）', [
     'DEPLOY_TIME：頁尾「最後部署時間」',
     '✎ 改完不用重新部署'], GRAY)
 box('A海報', 'A', AX, 249, AW, '雲端硬碟：海報、安排表', [
-    '精彩活動海報（首頁、年度總覽共用）',
+    '精彩活動海報（首頁、年度海報總覽共用）',
     '　看 GAS 設定 POSTER_FOLDER_ID',
     '月份安排表',
     '　看 GAS 設定 SCHEDULE_FOLDER_ID',
@@ -102,13 +102,13 @@ box('A相簿', 'A', AX, 430, AW, '雲端硬碟：相簿', [
     '只讀每個資料夾的第一層',
     '看 GAS 設定 PHOTO_FOLDER_ID',
     '　沒設定時用程式裡的預設資料夾'], GREEN)
-box('A心得', 'A', AX, 620, AW, '相簿頁送出的心得', [
+box('A心得', 'A', AX, 620, AW, '活動相簿送出的心得', [
     '「💬 心得」填姓名、內容後送出'], GREEN)
 box('A簡報', 'A', AX, 720, AW, 'OneDrive：報告簡報', [
     '2026代禱及事項宣佈.pptx',
     '✎ 在原檔上改，不要刪掉重傳',
     '　換新檔時兩個連結都要換'], GOLD)
-box('A代禱', 'A', AX, 905, AW, '代禱事項頁的修改', [
+box('A代禱', 'A', AX, 905, AW, '代禱事項維護頁的修改', [
     '✎ 同工在網頁上新增、修改、刪除',
     '按「儲存」才送出；不用登入'], GOLD)
 box('A按鈕', 'A', AX, 1030, AW, '各頁的按鈕', [
@@ -179,7 +179,7 @@ box('C統計', 'C', CX, 1000, CW, '試算表「各功能點擊次頻率」', [
     '✎ 時區要設成台北'], DARK)
 
 # D 欄：畫面
-box('D首頁', 'D', DX, 120, DW, '首頁（一般版、科技版）', [
+box('D首頁', 'D', DX, 120, DW, '整合平台首頁（一般版、科技版）', [
     'home.html・index-tech.html',
     '外殼 index.html 框住，網址停在首頁',
     '先顯示手機裡上次存的資料',
@@ -188,10 +188,10 @@ box('D首頁', 'D', DX, 120, DW, '首頁（一般版、科技版）', [
     '資料更新於 ← 快取建立時間；↻ 立刻重掃',
     '最後部署時間 ← DEPLOY_TIME、網頁發布時間',
     '快捷功能、好友連結 ← 寫在網頁裡'], BLUE)
-box('D安排表', 'D', DX, 344, DW, '安排表單頁', [
+box('D安排表', 'D', DX, 344, DW, '月份安排表單頁', [
     'schedule.html・LINE 圖文選單 E',
     '月份安排表 ← GAS 快取'], BLUE)
-box('D相簿', 'D', DX, 454, DW, '相簿', [
+box('D相簿', 'D', DX, 454, DW, '活動相簿', [
     'photos.html・LINE 圖文選單 F',
     '相簿清單、照片 ← photos-data.json',
     '最近 24 小時的變動 ← 相簿資料夾',
@@ -204,13 +204,13 @@ box('D報告', 'D', DX, 659, DW, '報告事項', [
     '打開簡報 → OneDrive（不經後端）',
     '選頁列印 reports-select.html',
     '　縮圖、PDF ← 列印 Worker',
-    '代禱事項「編輯」「列印」→ 代禱事項維護'], GOLD)
-box('D代禱', 'D', DX, 852, DW, '代禱事項維護', [
+    '代禱事項「編輯」「列印」→ 代禱事項維護頁'], GOLD)
+box('D代禱', 'D', DX, 852, DW, '代禱事項維護頁', [
     'prayer.html・禱告記錄板「維護」',
     '四類代禱事項 ← 02.代禱事項',
     '儲存 → GAS 寫回（見左邊來源）',
     '?print=1 列印版'], GOLD)
-box('D海報', 'D', DX, 1000, DW, '海報年度總覽', [
+box('D海報', 'D', DX, 1000, DW, '年度海報總覽', [
     'posters.html・首頁「年度總覽」',
     '全年海報 ← 海報資料夾',
     '　GAS 即時讀，不經快取（沒畫箭頭）',

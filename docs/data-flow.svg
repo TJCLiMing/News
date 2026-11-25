@@ -8,7 +8,7 @@
 </defs>
 <rect x="0" y="0" width="1510" height="1276" fill="#fbfbfd" stroke="#d7dae0" rx="8"/>
 <text x="30" y="40" font-size="20" font-weight="700" fill="#1a1d24">黎明教會整合平台 liming-tjc.org：資料流程</text>
-<text x="30" y="63" font-size="13" fill="#5c6270">六個畫面：首頁、安排表單頁、相簿、報告事項、代禱事項維護、海報年度總覽　｜　藍＝海報與安排表　綠＝相簿　金＝報告事項（簡報、代禱）　灰＝統計、設定、暫存</text>
+<text x="30" y="63" font-size="13" fill="#5c6270">六個畫面：整合平台首頁、月份安排表單頁、活動相簿、報告事項、代禱事項維護頁、年度海報總覽　｜　藍＝海報與安排表　綠＝相簿　金＝報告事項（簡報、代禱）　灰＝統計、設定、暫存</text>
 <text x="30" y="88" font-size="13" font-weight="700" fill="#1a1d24">怎麼看：</text>
 <text x="92" y="88" font-size="13" fill="#5c6270"><tspan font-weight="700" fill="#1a1d24">順著箭頭看（左 → 右）：</tspan>左邊的檔案、設定經過哪些處理，最後出現在哪個畫面</text>
 <text x="92" y="108" font-size="13" fill="#5c6270"><tspan font-weight="700" fill="#1a1d24">逆著箭頭看（右 → 左）：</tspan>畫面上某一項是從哪裡來的，不對時要去哪裡改</text>
@@ -28,7 +28,7 @@
 <rect x="30" y="249" width="270" height="30" fill="#7c9cc4" rx="7"/>
 <rect x="30" y="271" width="270" height="8" fill="#7c9cc4"/>
 <text x="44" y="269" font-size="14.5" font-weight="700" fill="#ffffff">雲端硬碟：海報、安排表</text>
-<text x="44" y="297" font-size="12.5" fill="#4a5164">精彩活動海報（首頁、年度總覽共用）</text>
+<text x="44" y="297" font-size="12.5" fill="#4a5164">精彩活動海報（首頁、年度海報總覽共用）</text>
 <text x="44" y="316" font-size="12.5" fill="#4a5164">　看 GAS 設定 POSTER_FOLDER_ID</text>
 <text x="44" y="335" font-size="12.5" fill="#4a5164">月份安排表</text>
 <text x="44" y="354" font-size="12.5" fill="#4a5164">　看 GAS 設定 SCHEDULE_FOLDER_ID</text>
@@ -45,7 +45,7 @@
 <rect x="30" y="620" width="270" height="73" fill="#ffffff" stroke="#7fa87f" stroke-width="1.6" rx="7"/>
 <rect x="30" y="620" width="270" height="30" fill="#7fa87f" rx="7"/>
 <rect x="30" y="642" width="270" height="8" fill="#7fa87f"/>
-<text x="44" y="640" font-size="14.5" font-weight="700" fill="#ffffff">相簿頁送出的心得</text>
+<text x="44" y="640" font-size="14.5" font-weight="700" fill="#ffffff">活動相簿送出的心得</text>
 <text x="44" y="668" font-size="12.5" fill="#4a5164">「💬 心得」填姓名、內容後送出</text>
 <rect x="30" y="720" width="270" height="111" fill="#ffffff" stroke="#c9a15c" stroke-width="1.6" rx="7"/>
 <rect x="30" y="720" width="270" height="30" fill="#c9a15c" rx="7"/>
@@ -57,7 +57,7 @@
 <rect x="30" y="905" width="270" height="92" fill="#ffffff" stroke="#c9a15c" stroke-width="1.6" rx="7"/>
 <rect x="30" y="905" width="270" height="30" fill="#c9a15c" rx="7"/>
 <rect x="30" y="927" width="270" height="8" fill="#c9a15c"/>
-<text x="44" y="925" font-size="14.5" font-weight="700" fill="#ffffff">代禱事項頁的修改</text>
+<text x="44" y="925" font-size="14.5" font-weight="700" fill="#ffffff">代禱事項維護頁的修改</text>
 <text x="44" y="953" font-size="12.5" fill="#4a5164">✎ 同工在網頁上新增、修改、刪除</text>
 <text x="44" y="972" font-size="12.5" fill="#4a5164">按「儲存」才送出；不用登入</text>
 <rect x="30" y="1030" width="270" height="111" fill="#ffffff" stroke="#8b93a6" stroke-width="1.6" rx="7"/>
@@ -164,7 +164,7 @@
 <rect x="1150" y="120" width="330" height="206" fill="#ffffff" stroke="#7c9cc4" stroke-width="1.6" rx="7"/>
 <rect x="1150" y="120" width="330" height="30" fill="#7c9cc4" rx="7"/>
 <rect x="1150" y="142" width="330" height="8" fill="#7c9cc4"/>
-<text x="1164" y="140" font-size="14.5" font-weight="700" fill="#ffffff">首頁（一般版、科技版）</text>
+<text x="1164" y="140" font-size="14.5" font-weight="700" fill="#ffffff">整合平台首頁（一般版、科技版）</text>
 <text x="1164" y="168" font-size="12.5" fill="#4a5164">home.html・index-tech.html</text>
 <text x="1164" y="187" font-size="12.5" fill="#4a5164">外殼 index.html 框住，網址停在首頁</text>
 <text x="1164" y="206" font-size="12.5" fill="#4a5164">先顯示手機裡上次存的資料</text>
@@ -176,13 +176,13 @@
 <rect x="1150" y="344" width="330" height="92" fill="#ffffff" stroke="#7c9cc4" stroke-width="1.6" rx="7"/>
 <rect x="1150" y="344" width="330" height="30" fill="#7c9cc4" rx="7"/>
 <rect x="1150" y="366" width="330" height="8" fill="#7c9cc4"/>
-<text x="1164" y="364" font-size="14.5" font-weight="700" fill="#ffffff">安排表單頁</text>
+<text x="1164" y="364" font-size="14.5" font-weight="700" fill="#ffffff">月份安排表單頁</text>
 <text x="1164" y="392" font-size="12.5" fill="#4a5164">schedule.html・LINE 圖文選單 E</text>
 <text x="1164" y="411" font-size="12.5" fill="#4a5164">月份安排表 ← GAS 快取</text>
 <rect x="1150" y="454" width="330" height="187" fill="#ffffff" stroke="#7fa87f" stroke-width="1.6" rx="7"/>
 <rect x="1150" y="454" width="330" height="30" fill="#7fa87f" rx="7"/>
 <rect x="1150" y="476" width="330" height="8" fill="#7fa87f"/>
-<text x="1164" y="474" font-size="14.5" font-weight="700" fill="#ffffff">相簿</text>
+<text x="1164" y="474" font-size="14.5" font-weight="700" fill="#ffffff">活動相簿</text>
 <text x="1164" y="502" font-size="12.5" fill="#4a5164">photos.html・LINE 圖文選單 F</text>
 <text x="1164" y="521" font-size="12.5" fill="#4a5164">相簿清單、照片 ← photos-data.json</text>
 <text x="1164" y="540" font-size="12.5" fill="#4a5164">最近 24 小時的變動 ← 相簿資料夾</text>
@@ -198,11 +198,11 @@
 <text x="1164" y="726" font-size="12.5" fill="#4a5164">打開簡報 → OneDrive（不經後端）</text>
 <text x="1164" y="745" font-size="12.5" fill="#4a5164">選頁列印 reports-select.html</text>
 <text x="1164" y="764" font-size="12.5" fill="#4a5164">　縮圖、PDF ← 列印 Worker</text>
-<text x="1164" y="783" font-size="12.5" fill="#4a5164">代禱事項「編輯」「列印」→ 代禱事項維護</text>
+<text x="1164" y="783" font-size="12.5" fill="#4a5164">代禱事項「編輯」「列印」→ 代禱事項維護頁</text>
 <rect x="1150" y="852" width="330" height="130" fill="#ffffff" stroke="#c9a15c" stroke-width="1.6" rx="7"/>
 <rect x="1150" y="852" width="330" height="30" fill="#c9a15c" rx="7"/>
 <rect x="1150" y="874" width="330" height="8" fill="#c9a15c"/>
-<text x="1164" y="872" font-size="14.5" font-weight="700" fill="#ffffff">代禱事項維護</text>
+<text x="1164" y="872" font-size="14.5" font-weight="700" fill="#ffffff">代禱事項維護頁</text>
 <text x="1164" y="900" font-size="12.5" fill="#4a5164">prayer.html・禱告記錄板「維護」</text>
 <text x="1164" y="919" font-size="12.5" fill="#4a5164">四類代禱事項 ← 02.代禱事項</text>
 <text x="1164" y="938" font-size="12.5" fill="#4a5164">儲存 → GAS 寫回（見左邊來源）</text>
@@ -210,7 +210,7 @@
 <rect x="1150" y="1000" width="330" height="149" fill="#ffffff" stroke="#7c9cc4" stroke-width="1.6" rx="7"/>
 <rect x="1150" y="1000" width="330" height="30" fill="#7c9cc4" rx="7"/>
 <rect x="1150" y="1022" width="330" height="8" fill="#7c9cc4"/>
-<text x="1164" y="1020" font-size="14.5" font-weight="700" fill="#ffffff">海報年度總覽</text>
+<text x="1164" y="1020" font-size="14.5" font-weight="700" fill="#ffffff">年度海報總覽</text>
 <text x="1164" y="1048" font-size="12.5" fill="#4a5164">posters.html・首頁「年度總覽」</text>
 <text x="1164" y="1067" font-size="12.5" fill="#4a5164">全年海報 ← 海報資料夾</text>
 <text x="1164" y="1086" font-size="12.5" fill="#4a5164">　GAS 即時讀，不經快取（沒畫箭頭）</text>
