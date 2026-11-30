@@ -486,7 +486,7 @@ function doPost(e) {
 const TRACK_SHEET_ID_DEFAULT = '1Ls5YtF1jdBqR1ltbUOyZAL7G81reQs2kgKbYafFp10Q';  // 各功能點擊次頻率
 const TRACK_LOG_SHEET = '點擊紀錄';
 const TRACK_SUM_SHEET = '每月統計';
-const TRACK_PAGES = ['home', 'tech', 'reports'];
+const TRACK_PAGES = ['home', 'official', 'reports'];
 
 function trackClick_(req) {
   // 名稱限長，開頭的 = + - @ 去掉，避免被試算表當成公式

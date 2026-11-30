@@ -52,9 +52,10 @@ def link(src, dst, y, color, label, dashed=False):
     x1, x2 = sx + sw, dx
     dash = ' stroke-dasharray="5 4"' if dashed else ''
     add(f'<path d="M{x1} {y} L{x2} {y}" fill="none" stroke="{color}" stroke-width="1.8"{dash} marker-end="url(#{MARK[color]})"/>')
-    lx = (x1 + x2) // 2
-    if text_w(label, 11.5) > (x2 - x1) - 8:
-        problems.append(f'{src}→{dst} 標籤太長：{label}')
+    head = x2 - 13                      # 箭頭頭部佔 13px，標籤不能伸進去
+    lx = (x1 + head) / 2
+    if text_w(label, 11.5) > (head - x1) - 4:
+        problems.append(f'{src}→{dst} 標籤會碰到箭頭：{label}')
     add(f'<text x="{lx}" y="{y - 6}" font-size="11.5" fill="{color}" font-weight="700" text-anchor="middle">{escape(label)}</text>')
 
 add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">')
@@ -113,7 +114,7 @@ box('A代禱', 'A', AX, 905, AW, '代禱事項維護頁的修改', [
     '按「儲存」才送出；不用登入'], GOLD)
 box('A按鈕', 'A', AX, 1030, AW, '各頁的按鈕', [
     '有 data-track 的按鈕被點到時',
-    '首頁、科技版、報告事項、選頁列印',
+    '首頁、官網版、報告事項、選頁列印',
     '只在正式網域 liming-tjc.org 送出'], GRAY)
 
 # B 欄：處理
@@ -179,8 +180,8 @@ box('C統計', 'C', CX, 1000, CW, '試算表「各功能點擊次頻率」', [
     '✎ 時區要設成台北'], DARK)
 
 # D 欄：畫面
-box('D首頁', 'D', DX, 120, DW, '整合平台首頁（一般版、科技版）', [
-    'home.html・index-tech.html',
+box('D首頁', 'D', DX, 120, DW, '整合平台首頁（可愛版、官網版）', [
+    'home.html・index-official.html',
     '外殼 index.html 框住，網址停在首頁',
     '先顯示手機裡上次存的資料',
     '精彩活動海報 ← GAS 快取',
@@ -200,7 +201,7 @@ box('D相簿', 'D', DX, 454, DW, '活動相簿', [
     '🔗 上傳連結：複製黎明寶庫短網址',
     '🔗 分享相簿：複製本頁連結'], GREEN)
 box('D報告', 'D', DX, 659, DW, '報告事項', [
-    'reports.html・首頁、科技版',
+    'reports.html・首頁、官網版',
     '打開簡報 → OneDrive（不經後端）',
     '選頁列印 reports-select.html',
     '　縮圖、PDF ← 列印 Worker',
@@ -219,7 +220,7 @@ box('D海報', 'D', DX, 1000, DW, '年度海報總覽', [
 
 # 箭頭：都是水平直線，每條標傳的是什麼
 link('A海報', 'B快取', 320, BLUE, '檔案清單')
-link('B快取', 'C快取', 350, BLUE, '海報、安排表')
+link('B快取', 'C快取', 350, BLUE, '檔案清單')
 link('C快取', 'D首頁', 300, BLUE, '海報、安排表')
 link('C快取', 'D安排表', 395, BLUE, '安排表')
 

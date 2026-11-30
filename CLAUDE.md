@@ -17,7 +17,7 @@
 ## 改網頁
 
 - 首頁內容改 `home.html`，不是 `index.html`
-- 首頁功能區**三處完全同步**：`home.html` 手機圖示（`.ms-item`）、`home.html` 電腦卡片（`.work-card`）、`index-tech.html` 科技版模組。連 `data-new-until`（新功能掛兩個月）、`data-track` 統計名稱都要一致
+- 首頁功能區**三處完全同步**：`home.html` 手機圖示（`.ms-item`）、`home.html` 電腦卡片（`.work-card`）、`index-official.html` 官網版的服務項目。連 `data-new-until`（新功能掛兩個月）、`data-track` 統計名稱都要一致
 - 新按鈕加 `data-track="前綴：名稱"`
 - 每次改靜態檔，`sw.js` 的 `VERSION` 加一
 - 改 `frame-nav.js`：7 個頁面引用的 `frame-nav.js?v=N` 一起加一；`EMBEDDABLE_HOSTS` 在 `frame-nav.js` 和 `index.html` 各一份，兩邊都改；會進到 Google Meet 的網站加進 `NEW_TAB_HOSTS`

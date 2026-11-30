@@ -17,15 +17,11 @@
         // 在外殼內點下去會落到這裡，直接換成內容頁即可。
         if (window.self !== window.top) {
             var __home = 'home.html';
-            try { if (localStorage.getItem('uiStyle') === 'tech') __home = 'index-tech.html'; } catch (e) {}
+            try { if (localStorage.getItem('uiStyle') === 'official') __home = 'index-official.html'; } catch (e) {}
             location.replace(__home);
         }
-        // 科技版使用者：外殼背景改深色，避免載入時閃一下白色
-        try {
-            if (localStorage.getItem('uiStyle') === 'tech') {
-                document.documentElement.classList.add('tech');
-            }
-        } catch (e) {}
+        // 科技版 2026-12-01 拿掉，以前選過的回到一般的首頁
+        try { if (localStorage.getItem('uiStyle') === 'tech') localStorage.removeItem('uiStyle'); } catch (e) {}
     </script>
     <style>
         html, body {
@@ -35,11 +31,6 @@
             overflow: hidden;
             background: #F0F7FF;
         }
-        /* 科技版：外殼與載入遮罩改深色，避免深色頁面載入前閃白 */
-        html.tech, html.tech body, html.tech #loading {
-            background: #04060d;
-        }
-
         #frame {
             position: fixed;
             top: 0;
@@ -124,18 +115,6 @@
         }
         #reload-btn.show { display: flex; }
         #reload-btn:active { transform: scale(0.9); }
-
-        html.tech #home-btn {
-            background: rgba(10, 15, 30, 0.92);
-            border: 1px solid rgba(0, 240, 255, 0.6);
-            box-shadow: 0 0 14px rgba(0, 240, 255, 0.4);
-        }
-        html.tech #reload-btn {
-            background: rgba(10, 15, 30, 0.92);
-            border: 1px solid rgba(0, 240, 255, 0.6);
-            color: #00f0ff;
-            box-shadow: 0 0 14px rgba(0, 240, 255, 0.4);
-        }
     </style>
 </head>
 <body>
@@ -176,10 +155,10 @@
             // 跨網域 iframe 讀不到位置，只能記住「從自家頁面點進去時的網址」
             var externalUrl = null;
 
-            // 依使用者上次選的風格決定首頁（科技版直接載入，不經過 home.html 中轉）
+            // 依使用者上次選的風格決定首頁（官網版直接載入，不經過 home.html 中轉）
             function homePage() {
                 try {
-                    return localStorage.getItem('uiStyle') === 'tech' ? 'index-tech.html' : 'home.html';
+                    return localStorage.getItem('uiStyle') === 'official' ? 'index-official.html' : 'home.html';
                 } catch (e) { return 'home.html'; }
             }
 
@@ -207,7 +186,7 @@
             // 首頁清單：能讀到路徑（同網域）且落在這些頁面才算「在首頁」
             // 注意不能把根目錄「/」算進來 —— 根目錄現在是外殼本身
             function isHomePath(path) {
-                return /(^|\/)(home\.html|index-tech\.html)$/.test(path);
+                return /(^|\/)(home\.html|index-official\.html)$/.test(path);
             }
 
             // iframe 目前的完整網址；跨網域時讀取會丟例外，改用點進去時記下的網址

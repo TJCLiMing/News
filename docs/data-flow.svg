@@ -65,7 +65,7 @@
 <rect x="30" y="1052" width="270" height="8" fill="#8b93a6"/>
 <text x="44" y="1050" font-size="14.5" font-weight="700" fill="#ffffff">各頁的按鈕</text>
 <text x="44" y="1078" font-size="12.5" fill="#4a5164">有 data-track 的按鈕被點到時</text>
-<text x="44" y="1097" font-size="12.5" fill="#4a5164">首頁、科技版、報告事項、選頁列印</text>
+<text x="44" y="1097" font-size="12.5" fill="#4a5164">首頁、官網版、報告事項、選頁列印</text>
 <text x="44" y="1116" font-size="12.5" fill="#4a5164">只在正式網域 liming-tjc.org 送出</text>
 <rect x="380" y="249" width="330" height="149" fill="#ffffff" stroke="#7c9cc4" stroke-width="1.6" rx="7"/>
 <rect x="380" y="249" width="330" height="30" fill="#7c9cc4" rx="7"/>
@@ -164,8 +164,8 @@
 <rect x="1150" y="120" width="330" height="206" fill="#ffffff" stroke="#7c9cc4" stroke-width="1.6" rx="7"/>
 <rect x="1150" y="120" width="330" height="30" fill="#7c9cc4" rx="7"/>
 <rect x="1150" y="142" width="330" height="8" fill="#7c9cc4"/>
-<text x="1164" y="140" font-size="14.5" font-weight="700" fill="#ffffff">整合平台首頁（一般版、科技版）</text>
-<text x="1164" y="168" font-size="12.5" fill="#4a5164">home.html・index-tech.html</text>
+<text x="1164" y="140" font-size="14.5" font-weight="700" fill="#ffffff">整合平台首頁（可愛版、官網版）</text>
+<text x="1164" y="168" font-size="12.5" fill="#4a5164">home.html・index-official.html</text>
 <text x="1164" y="187" font-size="12.5" fill="#4a5164">外殼 index.html 框住，網址停在首頁</text>
 <text x="1164" y="206" font-size="12.5" fill="#4a5164">先顯示手機裡上次存的資料</text>
 <text x="1164" y="225" font-size="12.5" fill="#4a5164">精彩活動海報 ← GAS 快取</text>
@@ -194,7 +194,7 @@
 <rect x="1150" y="659" width="330" height="30" fill="#c9a15c" rx="7"/>
 <rect x="1150" y="681" width="330" height="8" fill="#c9a15c"/>
 <text x="1164" y="679" font-size="14.5" font-weight="700" fill="#ffffff">報告事項</text>
-<text x="1164" y="707" font-size="12.5" fill="#4a5164">reports.html・首頁、科技版</text>
+<text x="1164" y="707" font-size="12.5" fill="#4a5164">reports.html・首頁、官網版</text>
 <text x="1164" y="726" font-size="12.5" fill="#4a5164">打開簡報 → OneDrive（不經後端）</text>
 <text x="1164" y="745" font-size="12.5" fill="#4a5164">選頁列印 reports-select.html</text>
 <text x="1164" y="764" font-size="12.5" fill="#4a5164">　縮圖、PDF ← 列印 Worker</text>
@@ -217,41 +217,41 @@
 <text x="1164" y="1105" font-size="12.5" fill="#4a5164">先顯示手機裡上次存的資料</text>
 <text x="1164" y="1124" font-size="12.5" fill="#4a5164">資料夾跟首頁共用 POSTER_FOLDER_ID</text>
 <path d="M300 320 L380 320" fill="none" stroke="#7c9cc4" stroke-width="1.8" marker-end="url(#ab)"/>
-<text x="340" y="314" font-size="11.5" fill="#7c9cc4" font-weight="700" text-anchor="middle">檔案清單</text>
+<text x="333.5" y="314" font-size="11.5" fill="#7c9cc4" font-weight="700" text-anchor="middle">檔案清單</text>
 <path d="M710 350 L790 350" fill="none" stroke="#7c9cc4" stroke-width="1.8" marker-end="url(#ab)"/>
-<text x="750" y="344" font-size="11.5" fill="#7c9cc4" font-weight="700" text-anchor="middle">海報、安排表</text>
+<text x="743.5" y="344" font-size="11.5" fill="#7c9cc4" font-weight="700" text-anchor="middle">檔案清單</text>
 <path d="M1060 300 L1150 300" fill="none" stroke="#7c9cc4" stroke-width="1.8" marker-end="url(#ab)"/>
-<text x="1105" y="294" font-size="11.5" fill="#7c9cc4" font-weight="700" text-anchor="middle">海報、安排表</text>
+<text x="1098.5" y="294" font-size="11.5" fill="#7c9cc4" font-weight="700" text-anchor="middle">海報、安排表</text>
 <path d="M1060 395 L1150 395" fill="none" stroke="#7c9cc4" stroke-width="1.8" marker-end="url(#ab)"/>
-<text x="1105" y="389" font-size="11.5" fill="#7c9cc4" font-weight="700" text-anchor="middle">安排表</text>
+<text x="1098.5" y="389" font-size="11.5" fill="#7c9cc4" font-weight="700" text-anchor="middle">安排表</text>
 <path d="M300 480 L380 480" fill="none" stroke="#7fa87f" stroke-width="1.8" marker-end="url(#ag)"/>
-<text x="340" y="474" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">照片清單</text>
+<text x="333.5" y="474" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">照片清單</text>
 <path d="M710 500 L790 500" fill="none" stroke="#7fa87f" stroke-width="1.8" marker-end="url(#ag)"/>
-<text x="750" y="494" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">相簿清單</text>
+<text x="743.5" y="494" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">相簿清單</text>
 <path d="M1060 520 L1150 520" fill="none" stroke="#7fa87f" stroke-width="1.8" marker-end="url(#ag)"/>
-<text x="1105" y="514" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">相簿清單</text>
+<text x="1098.5" y="514" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">相簿清單</text>
 <path d="M300 670 L380 670" fill="none" stroke="#7fa87f" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ag)"/>
-<text x="340" y="664" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">心得</text>
+<text x="333.5" y="664" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">心得</text>
 <path d="M710 645 L790 645" fill="none" stroke="#7fa87f" stroke-width="1.8" marker-end="url(#ag)"/>
-<text x="750" y="639" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">心得</text>
+<text x="743.5" y="639" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">心得</text>
 <path d="M1060 610 L1150 610" fill="none" stroke="#7fa87f" stroke-width="1.8" marker-end="url(#ag)"/>
-<text x="1105" y="604" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">心得</text>
+<text x="1098.5" y="604" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">心得</text>
 <path d="M300 790 L380 790" fill="none" stroke="#c9a15c" stroke-width="1.8" marker-end="url(#ao)"/>
-<text x="340" y="784" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="middle">投影片</text>
+<text x="333.5" y="784" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="middle">投影片</text>
 <path d="M710 760 L790 760" fill="none" stroke="#c9a15c" stroke-width="1.8" marker-end="url(#ao)"/>
-<text x="750" y="754" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="middle">原始 PDF</text>
+<text x="743.5" y="754" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="middle">原始 PDF</text>
 <path d="M1060 740 L1150 740" fill="none" stroke="#c9a15c" stroke-width="1.8" marker-end="url(#ao)"/>
-<text x="1105" y="734" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="middle">PDF</text>
+<text x="1098.5" y="734" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="middle">PDF</text>
 <path d="M300 965 L380 965" fill="none" stroke="#c9a15c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ao)"/>
-<text x="340" y="959" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="middle">修改內容</text>
+<text x="333.5" y="959" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="middle">修改內容</text>
 <path d="M710 930 L790 930" fill="none" stroke="#c9a15c" stroke-width="1.8" marker-end="url(#ao)"/>
-<text x="750" y="924" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="middle">代禱事項</text>
+<text x="743.5" y="924" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="middle">代禱事項</text>
 <path d="M1060 900 L1150 900" fill="none" stroke="#c9a15c" stroke-width="1.8" marker-end="url(#ao)"/>
-<text x="1105" y="894" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="middle">代禱事項</text>
+<text x="1098.5" y="894" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="middle">代禱事項</text>
 <path d="M300 1110 L380 1110" fill="none" stroke="#8b93a6" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ay)"/>
-<text x="340" y="1104" font-size="11.5" fill="#8b93a6" font-weight="700" text-anchor="middle">按鈕名稱</text>
+<text x="333.5" y="1104" font-size="11.5" fill="#8b93a6" font-weight="700" text-anchor="middle">按鈕名稱</text>
 <path d="M710 1085 L790 1085" fill="none" stroke="#8b93a6" stroke-width="1.8" marker-end="url(#ay)"/>
-<text x="750" y="1079" font-size="11.5" fill="#8b93a6" font-weight="700" text-anchor="middle">一列紀錄</text>
+<text x="743.5" y="1079" font-size="11.5" fill="#8b93a6" font-weight="700" text-anchor="middle">一列紀錄</text>
 <path d="M1440 808 L1440 852" fill="none" stroke="#c9a15c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ao)"/>
 <text x="1432" y="834" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="end">編輯、列印</text>
 </g>

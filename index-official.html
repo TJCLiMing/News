@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>真耶穌教會 黎明教會</title>
+    <!--
+      官網版首頁（2026-12-01 取代科技版）。跟 home.html（可愛版）是同一個首頁的兩種樣子，
+      功能區、友站、NEW 角標、data-track 要跟 home.html 一致。
+      還沒有內容的欄位（聚會幾點、交通、教會簡介）先不放，有內容再加。
+    -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="真耶穌教會 黎明教會">
+    <meta property="og:description" content="聚會、最新活動與服務項目">
+    <meta property="og:url" content="https://liming-tjc.org/index-official.html">
+    <meta property="og:image" content="https://liming-tjc.org/icon-512.png">
+    <link rel="icon" type="image/png" href="logo_10th.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="黎明教會">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#17324d">
+
+    <base target="_top">
+    <script src="frame-nav.js?v=4"></script>
+    <script src="track.js?v=1" data-page="official" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #17324d;
+            --navy-deep: #0f2336;
+            --ink: #22303d;
+            --soft: #55636f;
+            --paper: #ffffff;
+            --mist: #f3f6f8;
+            --line: #d8e0e7;
+            --sun: #c44a27;          /* 二十週年標誌的日出紅 */
+            --serif: 'Noto Serif TC', 'PMingLiU', serif;
+            --sans: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+            --head-h: 72px;
+            color-scheme: light;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-padding-top: calc(var(--head-h) + 8px); }
+        body { margin: 0; font: 400 18px/1.75 var(--sans); color: var(--ink); background: var(--paper); overflow-wrap: anywhere; }
+        img, svg { max-width: 100%; }
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+
+        /* ── 頁首 ── */
+        .head { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+        .head .wrap { min-height: var(--head-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .brand { display: flex; align-items: center; gap: 12px; min-height: 48px; text-decoration: none; color: var(--navy); min-width: 0; }
+        .mark { flex: none; width: 44px; height: 44px; object-fit: contain; mix-blend-mode: multiply; }
+        footer .mark { filter: invert(1); mix-blend-mode: screen; }
+        .brand b { display: block; font: 700 1.3rem/1.25 var(--serif); letter-spacing: .08em; }
+        .brand small { display: block; font-size: .8rem; line-height: 1.3; color: var(--soft); }
+        .nav { display: flex; align-items: center; gap: 4px; }
+        .nav a { padding: 10px 14px; text-decoration: none; font-weight: 500; white-space: nowrap; border-bottom: 3px solid transparent; }
+        .nav a:hover { color: var(--sun); border-bottom-color: var(--sun); }
+        .menu-btn { display: none; font: 700 1rem var(--sans); color: #fff; background: var(--navy); border: 0; border-radius: 6px; min-height: 48px; padding: 0 20px; cursor: pointer; }
+
+        /* ── 主視覺 ── */
+        .hero { position: relative; background: var(--navy-deep); color: #fff; overflow: hidden; }
+        .hero svg.dawn { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+        .hero svg.sun { position: absolute; right: max(40px, calc(50% - 500px)); top: 110px; width: clamp(220px, 26vw, 320px); }
+        .hero .wrap { position: relative; padding-block: 88px 136px; }
+        .hero p.org { margin: 0 0 6px; font-size: 1.05rem; letter-spacing: .2em; color: #d8e2ec; }
+        .hero h1 { margin: 0 0 22px; font: 900 clamp(2.7rem, 6vw, 4.2rem)/1.2 var(--serif); letter-spacing: .12em; }
+        .verse { margin: 0 0 34px; font: 600 clamp(1.2rem, 2.4vw, 1.5rem)/1.8 var(--serif); }
+        .verse cite { display: block; font: 400 1rem var(--sans); color: #d8e2ec; }
+        .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 28px; border-radius: 6px; font-weight: 700; font-size: 1.1rem; text-decoration: none; border: 2px solid transparent; }
+        .btn.main { background: var(--sun); color: #fff; }
+        .btn.main:hover { background: #a93d1e; }
+        .btn.ghost { border-color: #fff; color: #fff; background: rgba(15, 35, 54, .35); }
+        .btn.ghost:hover { background: #fff; color: var(--navy); }
+        .btn.plain { border-color: var(--navy); color: var(--navy); }
+        .btn.plain:hover { background: var(--navy); color: #fff; }
+
+        /* ── 區塊 ── */
+        section { padding-block: 64px; }
+        section.tint { background: var(--mist); }
+        .title { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 20px; margin-bottom: 30px; padding-bottom: 14px; border-bottom: 1px solid var(--line); position: relative; }
+        .title::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 72px; height: 3px; background: var(--sun); }
+        h2 { margin: 0; font: 700 clamp(1.65rem, 3.4vw, 2.1rem)/1.35 var(--serif); color: var(--navy); letter-spacing: .06em; }
+        .more { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; color: var(--sun); text-underline-offset: 5px; }
+
+        /* 聚會時間 */
+        .times { width: 100%; border-collapse: collapse; font-size: 1.1rem; }
+        .times th, .times td { text-align: left; padding: 16px 14px; border-bottom: 1px solid var(--line); font-weight: 400; }
+        .times th { width: 7em; font: 700 1.15rem var(--serif); color: var(--navy); white-space: nowrap; }
+        .meet-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 26px; }
+        .meet-note p { margin: 0; }
+
+        /* 海報、安排表 */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; }
+        .shot { display: block; text-decoration: none; }
+        .shot .pic { display: block; background: #e8edf2; border: 1px solid var(--line); aspect-ratio: 3 / 4; overflow: hidden; position: relative; }
+        .shot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        #scheduleGrid .pic { aspect-ratio: auto; min-height: 200px; }
+        #scheduleGrid img { height: auto; }
+        #scheduleGrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); }
+        #scheduleGrid .shot { max-width: 780px; }
+        .shot .flag { position: absolute; left: 0; top: 14px; background: var(--sun); color: #fff; font-weight: 700; font-size: .95rem; padding: 2px 14px; }
+        .shot time { display: block; margin-top: 12px; color: var(--soft); font-size: 1rem; font-variant-numeric: tabular-nums; }
+        .shot strong { display: block; font: 700 1.2rem/1.5 var(--serif); color: var(--navy); }
+        .shot:hover strong { color: var(--sun); }
+        .grid.none { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        .msg { margin: 0; color: var(--soft); }
+
+        /* 服務項目 */
+        .svc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
+        .svc h3 { margin: 0; padding-bottom: 8px; font: 700 1.3rem var(--serif); color: var(--navy); border-bottom: 2px solid var(--navy); }
+        .svc ul { list-style: none; margin: 0; padding: 0; }
+        .svc a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 76px; padding: 12px 6px; text-decoration: none; border-bottom: 1px solid var(--line); }
+        .svc a::after { content: '›'; font-size: 1.7rem; line-height: 1; color: var(--sun); flex: none; }
+        .svc a:hover { background: #fff; }
+        .svc span { min-width: 0; }
+        .svc b { font-size: 1.15rem; color: var(--ink); }
+        .svc a:hover b { color: var(--sun); }
+        .svc small { display: block; font-size: .98rem; line-height: 1.5; color: var(--soft); }
+        .svc a.is-new b::after { content: '新'; margin-left: 10px; font-size: .85rem; color: #fff; background: var(--sun); border-radius: 3px; padding: 1px 8px; }
+
+        /* 關於、聯絡 */
+        .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
+        .about img { width: 100%; display: block; }
+        .about p { margin: 0 0 18px; }
+        .contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: start; }
+        .contact dl { display: grid; grid-template-columns: auto 1fr; gap: 14px 24px; margin: 0; font-size: 1.1rem; }
+        .contact dt { font: 700 1.1rem var(--serif); color: var(--navy); }
+        .contact dd { margin: 0; }
+        .tel { display: inline-block; padding-block: 8px; margin-block: -8px; text-underline-offset: 5px; }
+        .qrs { display: flex; gap: 24px; }
+        .qrs a { width: 168px; text-align: center; text-decoration: none; font-weight: 700; }
+        .qrs img { display: block; width: 168px; height: 168px; object-fit: contain; background: #fff; border: 1px solid var(--line); padding: 8px; margin-bottom: 6px; }
+
+        /* ── 頁尾 ── */
+        footer { background: var(--navy-deep); color: #dbe4ec; padding-block: 44px; }
+        .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+        footer .brand { color: #fff; } footer .brand small { color: #b9c7d4; }
+        .links { display: flex; flex-wrap: wrap; gap: 2px 26px; }
+        .links a { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 5px; }
+        .stamp { margin-top: 26px; padding-top: 18px; border-top: 1px solid #2d465d; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; font-size: .95rem; }
+        .stamp .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+        .stamp button { font: 500 1rem var(--sans); color: #fff; background: transparent; border: 1px solid #6d8399; border-radius: 6px; min-height: 48px; padding: 0 18px; cursor: pointer; }
+        .stamp button:hover { background: #fff; color: var(--navy); }
+        .stamp button:disabled { opacity: .55; cursor: default; }
+
+        @media (max-width: 900px) {
+            .menu-btn { display: block; }
+            .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: var(--paper); border-bottom: 3px solid var(--navy); box-shadow: 0 12px 24px rgba(15, 35, 54, .16); max-height: calc(100vh - var(--head-h)); overflow-y: auto; }
+            .nav.open { display: flex; }
+            .nav a { min-height: 58px; padding: 14px 22px; font-size: 1.15rem; border-bottom: 1px solid var(--line); }
+            .about, .contact { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+        }
+        @media (max-width: 640px) {
+            :root { --head-h: 66px; }
+            section { padding-block: 46px; }
+            .hero svg.sun { right: 22px; top: 34px; width: 108px; }
+            .hero .wrap { padding-block: 54px 84px; }
+            .hero .btn { width: 100%; }
+            .svc { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+            .times th, .times td { padding-inline: 4px; }
+            .times th { width: 4.6em; }
+            .meet-note .btn { width: 100%; }
+            .qrs { justify-content: space-between; gap: 14px; }
+            .qrs a { width: calc(50% - 7px); } .qrs img { width: 100%; height: auto; aspect-ratio: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="head">
+    <div class="wrap">
+        <a class="brand" href="#top">
+            <img class="mark" src="logo_10th.png" alt="">
+            <span><b>黎明教會</b><small>真耶穌教會</small></span>
+        </a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">選單</button>
+        <nav class="nav" id="nav" aria-label="主選單">
+            <a href="#meeting">聚會時間</a>
+            <a href="#news">最新活動</a>
+            <a href="#service">服務項目</a>
+            <a href="#schedule">安排表</a>
+            <a href="#about">認識黎明</a>
+            <a href="#contact">聯絡我們</a>
+        </nav>
+    </div>
+</header>
+
+<main id="top">
+    <div class="hero">
+        <!-- 日出：取自二十週年標誌的紅日。之後有教會外觀照片，可以換成照片 -->
+        <svg class="dawn" viewBox="0 0 1440 560" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+            <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#0f2336"/><stop offset=".62" stop-color="#1f4464"/><stop offset="1" stop-color="#b9795c"/>
+                </linearGradient>
+                <linearGradient id="veil" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#0f2336" stop-opacity=".88"/><stop offset=".62" stop-color="#0f2336" stop-opacity=".2"/><stop offset="1" stop-color="#0f2336" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <rect width="1440" height="560" fill="url(#sky)"/>
+            <path d="M0 470 C260 420 470 462 720 448 S1210 424 1440 462 V560 H0z" fill="#173049"/>
+            <path d="M0 512 C320 474 640 520 960 494 S1300 490 1440 506 V560 H0z" fill="#0f2336"/>
+            <rect width="1440" height="560" fill="url(#veil)"/>
+        </svg>
+        <svg class="sun" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><mask id="cut"><rect width="200" height="200" fill="#fff"/><g fill="#000"><rect y="104" width="200" height="4"/><rect y="121" width="200" height="6"/><rect y="140" width="200" height="8"/><rect y="161" width="200" height="10"/></g></mask></defs>
+            <circle cx="100" cy="100" r="98" fill="#d2532c" mask="url(#cut)"/>
+        </svg>
+        <div class="wrap">
+            <p class="org">真耶穌教會</p>
+            <h1>黎明教會</h1>
+            <p class="verse">「我曾歡喜，聽見人對我說：<br>我們往耶和華的殿去。」<cite>詩篇 122:1</cite></p>
+            <div class="btns">
+                <a class="btn main" data-track="快捷：GoogleMeet" href="https://meet.google.com/wfw-arii-kxw" target="google-meet">參加線上聚會</a>
+                <a class="btn ghost" href="#news">看最新活動</a>
+            </div>
+        </div>
+    </div>
+
+    <section id="meeting">
+        <div class="wrap">
+            <div class="title"><h2>聚會時間</h2></div>
+            <table class="times">
+                <tbody>
+                    <tr><th scope="row">每天</th><td>禱告團契　晚上 9:30～10:20（線上）</td></tr>
+                    <tr><th scope="row">週二</th><td>晚間聚會</td></tr>
+                    <tr><th scope="row">週三</th><td>查經聚會</td></tr>
+                    <tr><th scope="row">週五</th><td>晚間聚會</td></tr>
+                    <tr><th scope="row">週六</th><td>安息日聚會</td></tr>
+                </tbody>
+            </table>
+            <div class="meet-note">
+                <p>不方便到教會，可以用 Google Meet 線上聚會。</p>
+                <a class="btn plain" data-track="快捷：GoogleMeet" href="https://meet.google.com/wfw-arii-kxw" target="google-meet">加入 Google Meet</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="tint">
+        <div class="wrap">
+            <div class="title"><h2>最新活動</h2><a class="more" data-track="年度總覽" href="posters.html">看全年活動</a></div>
+            <p class="msg" id="loading">正在載入活動海報…</p>
+            <div class="grid" id="posterGrid"></div>
+        </div>
+    </section>
+
+    <section id="service">
+        <div class="wrap">
+            <div class="title"><h2>服務項目</h2></div>
+            <div class="svc">
+                <div>
+                    <h3>聚會</h3>
+                    <ul>
+                        <li><a data-track="快捷：GoogleMeet" href="https://meet.google.com/wfw-arii-kxw" target="google-meet"><span><b>GoogleMeet</b><small>線上聚會</small></span></a></li>
+                        <li><a data-track="快捷：禱告團契" href="https://meet.google.com/wfw-arii-kxw" target="google-meet"><span><b>禱告團契</b><small>每天晚上 9:30</small></span></a></li>
+                        <li><a data-track="快捷：查經團契" data-new-until="2026-12-24" href="https://study.liming-tjc.org/" target="liming-study"><span><b>查經團契</b><small>線上查經、預查討論題目</small></span></a></li>
+                        <li><a data-track="快捷：讚美詩" href="https://tjc-km.github.io/hymns/#/" target="hymns"><span><b>讚美詩</b><small>線上詩歌本</small></span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>活動與紀念</h3>
+                    <ul>
+                        <li><a data-track="快捷：教會活動" data-new-until="2027-01-12" href="https://tjc-km.github.io/LimingUploader/planner.html#home" target="liming-planner"><span><b>教會活動</b><small>教會和各團契接下來的活動</small></span></a></li>
+                        <li><a data-track="快捷：活動照片" href="photos.html"><span><b>活動照片</b><small>相簿瀏覽</small></span></a></li>
+                        <li><a data-track="快捷：黎明寶庫" href="https://tjc-km.github.io/LimingUploader/?openExternalBrowser=1" target="liming-uploader"><span><b>黎明寶庫</b><small>上傳、分享照片和聚會資料</small></span></a></li>
+                        <li><a data-track="快捷：文字記錄" href="https://docs.google.com/forms/d/e/1FAIpQLSefHtRz-OdeewdtKzQ1_I8UPKAqdrEyTNuC0zo1WTQdwv98fA/viewform?pli=1" target="google-forms"><span><b>文字記錄</b><small>記錄聚會感動、活動心得</small></span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>禱告與報告</h3>
+                    <ul>
+                        <li><a data-track="快捷：禱告記錄板" href="https://tjc-km.github.io/prayer-roster/" target="prayer-roster"><span><b>禱告記錄板</b><small>一起訂目標禱告</small></span></a></li>
+                        <li><a data-track="快捷：報告事項" data-new-until="2026-12-20" href="reports.html"><span><b>報告事項</b><small>*請於Line通知負責人修改報告內容</small></span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>邀請與介紹</h3>
+                    <ul>
+                        <li><a data-track="快捷：客製化邀請卡" data-new-until="2026-11-28" href="https://invite.liming-tjc.org/admin" target="liming-invite"><span><b>客製化邀請卡</b><small>一起來邀請朋友</small></span></a></li>
+                        <li><a data-track="快捷：認識黎明" href="https://tjclimin20.my.canva.site/singlepageweb?openExternalBrowser=1" target="canva-liming"><span><b>認識黎明</b><small>教會介紹</small></span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="tint">
+        <div class="wrap">
+            <div class="title"><h2>月份安排表</h2><span class="msg">點圖可以看大張</span></div>
+            <div class="grid" id="scheduleGrid"></div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="wrap about">
+            <img src="logo_20th.png" alt="黎明教會二十週年：黎祢更近">
+            <div>
+                <div class="title"><h2>認識黎明</h2></div>
+                <p>歡迎看教會介紹網頁，認識黎明教會。</p>
+                <a class="btn plain" data-track="快捷：認識黎明" href="https://tjclimin20.my.canva.site/singlepageweb?openExternalBrowser=1" target="canva-liming">看教會介紹</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="tint">
+        <div class="wrap">
+            <div class="title"><h2>聯絡我們</h2></div>
+            <div class="contact">
+                <dl>
+                    <dt>地址</dt><dd>台中市大墩四街460號</dd>
+                    <dt>電話</dt><dd><a class="tel" href="tel:0423809800">04-23809800</a></dd>
+                </dl>
+                <div class="qrs">
+                    <a data-track="友站：黎明官方帳號" href="https://lin.ee/RInugzP" target="_blank"><img src="官方LineQR.png" alt="黎明官方帳號 QR Code">黎明官方帳號</a>
+                    <a data-track="友站：小幫手" href="https://lin.ee/x37YBt8" target="_blank"><img src="小幫手QRCode.png" alt="小幫手 QR Code">小幫手</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="foot">
+            <a class="brand" href="#top"><img class="mark" src="logo_10th.png" alt=""><span><b>黎明教會</b><small>真耶穌教會</small></span></a>
+            <div class="links">
+                <a data-track="友站：聚會紀錄與錄音" href="https://tjc-km.github.io/liming-meeting/" target="liming-meeting">聚會紀錄與錄音</a>
+                <a data-track="友站：軟硬體說明" href="https://limingdocs.c3012312.workers.dev/#home" target="liming-docs">軟硬體說明</a>
+                <a data-track="友站：A4 圖片列印" href="https://tjc-km.github.io/LimingUploader/print.html" target="liming-print">A4 圖片列印</a>
+            </div>
+        </div>
+        <div class="stamp">
+            <span>資料更新於 <span id="data-time">—</span>　最後部署時間 <span id="update-time">讀取中…</span></span>
+            <span class="acts">
+                <button id="refreshBtn" type="button">重新讀取</button>
+                <button id="styleBtn" type="button">換回可愛版</button>
+            </span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzWzh7mEl9wt7ehw7SWLQpwpJlbRB6AoDhSiFSex7YC2sp92ceICPct4AO64LiyN8lbPg/exec';
+    const HOME_CACHE_KEY = 'homeDataCacheV1';   // 跟可愛版共用同一份快取
+    const $ = id => document.getElementById(id);
+
+    // 在 LINE 裡改用外部瀏覽器（跟可愛版一樣）
+    (function () {
+        if (navigator.userAgent.indexOf('Line') > -1 && location.href.indexOf('openExternalBrowser=1') === -1) {
+            location.href = location.href + (location.href.indexOf('?') > -1 ? '&' : '?') + 'openExternalBrowser=1';
+        }
+    })();
+
+    // 新功能角標：到那天（台灣日期）結束前顯示
+    (function () {
+        const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
+        document.querySelectorAll('[data-new-until]').forEach(el => { if (today <= el.dataset.newUntil) el.classList.add('is-new'); });
+    })();
+
+    // 頁內跳轉自己捲：<base target="_top"> 會讓 #連結 跳出外殼的框
+    const nav = $('nav'), menuBtn = $('menuBtn');
+    function setMenu(open) { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.textContent = open ? '關閉' : '選單'; }
+    menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', e => {
+        // frame-nav.js 會把 tel: 當成外部網站開空白分頁，改回原地撥號
+        const tel = e.target.closest('a[href^="tel:"]');
+        if (tel) { tel.target = '_self'; return; }
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        e.preventDefault();
+        setMenu(false);
+        const id = a.getAttribute('href').slice(1);
+        if (id === 'top') window.scrollTo(0, 0); else $(id).scrollIntoView();
+    });
+
+    $('styleBtn').addEventListener('click', () => {
+        try { localStorage.setItem('uiStyle', 'cute'); } catch (e) {}
+        location.href = 'index.html';   // 在外殼裡會換成 home.html；單獨打開時會進外殼
+    });
+
+    // ── 海報、安排表 ──
+    let renderedJson = null, scrolled = false, gasTime = null, pageTime = null;
+
+    function card(item, isPoster) {
+        const m = item.name.match(/^(\d{4})-?(\d{2})-?(\d{2})/);
+        const a = document.createElement('a');
+        a.className = 'shot'; a.target = '_blank';
+        a.href = 'https://drive.google.com/uc?export=view&id=' + encodeURIComponent(item.id);
+        const pic = document.createElement('span'); pic.className = 'pic';
+        const title = (item.name.replace(/^\d{4}-?\d{2}-?\d{2}/, '').replace(/^[ _]+/, '').split('.')[0]) || '未命名';
+        const img = new Image(); img.loading = 'lazy'; img.alt = title;
+        img.src = 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(item.id) + '=w1000';
+        pic.append(img); a.append(pic);
+        if (isPoster && m) {
+            const days = (new Date(+m[1], m[2] - 1, +m[3]) - new Date()) / 86400000;
+            if (days >= -1 && days <= 10) { const f = document.createElement('span'); f.className = 'flag'; f.textContent = '最新'; pic.append(f); }
+            const t = document.createElement('time'); t.textContent = `${m[1]} 年 ${+m[2]} 月 ${+m[3]} 日`; a.append(t);
+        }
+        const s = document.createElement('strong'); s.textContent = title; a.append(s);
+        return a;
+    }
+    function render(id, items, isPoster) {
+        const box = $(id); box.textContent = '';
+        if (!items || !items.length) { const p = document.createElement('p'); p.className = 'msg'; p.textContent = isPoster ? '目前沒有近期的活動海報。' : '目前暫無安排表。'; box.append(p);
+            if (isPoster) { const a = document.querySelector('.svc [data-track="快捷：教會活動"]').cloneNode(false); a.className = 'btn plain'; a.style.justifySelf = 'start'; a.textContent = '看教會活動行事曆'; box.append(a); }
+            box.classList.add('none'); return; }
+        box.classList.remove('none');
+        items.forEach(i => box.append(card(i, isPoster)));
+    }
+    function showDataTime(v) {
+        if (!v) return;
+        const [day, time] = v.split(' ');
+        const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
+        $('data-time').textContent = day === today ? time : day.slice(5).replace('-', '/') + ' ' + time;
+    }
+    function showDeployTime() {
+        const list = [gasTime && new Date(String(gasTime).trim().replace(' ', 'T') + '+08:00'), pageTime].filter(d => d && !isNaN(d));
+        if (!list.length) return;
+        const p = {};
+        new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+            .formatToParts(new Date(Math.max(...list))).forEach(x => { p[x.type] = x.value; });
+        $('update-time').textContent = `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+    }
+    function applyData(data) {
+        if (data.status === 'error') { if (renderedJson === null) $('loading').textContent = '讀不到活動資料，請稍後再試。'; return; }
+        showDataTime(data.cachedAt);
+        const { cachedAt, ...content } = data, json = JSON.stringify(content);
+        if (json === renderedJson) return;
+        renderedJson = json;
+        $('loading').hidden = true;
+        gasTime = data.updateTime; showDeployTime();
+        render('posterGrid', data.posters, true);
+        render('scheduleGrid', data.schedules, false);
+        if (location.hash === '#schedule' && !scrolled) { scrolled = true; setTimeout(() => $('schedule').scrollIntoView(), 100); }
+    }
+    function load(mode) {
+        return fetch(API_URL + '?mode=' + mode).then(r => r.json()).then(d => {
+            applyData(d);
+            if (d.status !== 'error') try { localStorage.setItem(HOME_CACHE_KEY, JSON.stringify(d)); } catch (e) {}
+        });
+    }
+    try { const c = JSON.parse(localStorage.getItem(HOME_CACHE_KEY) || 'null'); if (c && c.status !== 'error') applyData(c); } catch (e) {}
+    load('api').catch(() => { if (renderedJson === null) $('loading').textContent = '連不上網路，請稍後再試。'; });
+    fetch('index-official.html', { method: 'HEAD', cache: 'no-store' })
+        .then(r => { const lm = r.headers.get('Last-Modified'); if (lm) { pageTime = new Date(lm); showDeployTime(); } }).catch(() => {});
+    $('refreshBtn').addEventListener('click', function () {
+        this.disabled = true; this.textContent = '讀取中…';
+        load('refresh').catch(() => {}).finally(() => { this.disabled = false; this.textContent = '重新讀取'; });
+    });
+</script>
+</body>
+</html>

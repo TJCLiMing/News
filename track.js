@@ -7,7 +7,7 @@
  * 只送按鈕名稱和頁面，不送任何個人資料。
  *
  * 用法：
- *   <script src="track.js?v=1" data-page="home" defer></script>   data-page：home / tech / reports
+ *   <script src="track.js?v=1" data-page="home" defer></script>   data-page：home / official / reports
  *   <a href="..." data-track="快捷：查經團契">                        名稱前綴：快捷／卡片／友站／報告
  *
  * 只在正式網域（liming-tjc.org）送出；本機或其他網址測試時只印在主控台，避免測試資料混進統計。

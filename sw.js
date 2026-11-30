@@ -10,7 +10,7 @@
  * ⚠️ 改版時記得把 VERSION 加一，舊快取才會被清掉。
  */
 
-var VERSION = 'v49';
+var VERSION = 'v50';
 var CACHE = 'liming-news-' + VERSION;
 
 // 安裝時先抓下來的核心檔案（單檔失敗不影響整體安裝）
@@ -18,7 +18,7 @@ var PRECACHE = [
     './',
     'index.html',
     'home.html',
-    'index-tech.html',
+    'index-official.html',
     'photos.html',
     'posters.html',
     'schedule.html',

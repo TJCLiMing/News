@@ -12,10 +12,12 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta name="theme-color" content="#FF92A9">
     <script>
-        // 若使用者上次選了科技版，直接導向（replace 不留歷史，返回鍵不會卡住）
-        if (localStorage.getItem('uiStyle') === 'tech') {
-            location.replace('index-tech.html');
-        }
+        // 若使用者上次選了官網版，直接導向（replace 不留歷史，返回鍵不會卡住）。
+        // 科技版 2026-12-01 拿掉，以前選過的回到這一頁
+        try {
+            if (localStorage.getItem('uiStyle') === 'tech') localStorage.removeItem('uiStyle');
+            if (localStorage.getItem('uiStyle') === 'official') location.replace('index-official.html');
+        } catch (e) {}
     </script>
 
     <base target="_top">
@@ -451,12 +453,14 @@
             position: fixed;
             bottom: 18px;
             right: 18px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+            min-height: 48px;
+            border-radius: 24px;
             border: 2px solid #ffd6e0;
-            background: rgba(255,255,255,0.9);
-            font-size: 1.15rem;
+            background: rgba(255,255,255,0.95);
+            color: #17324d;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
             cursor: pointer;
             z-index: 10000;
             box-shadow: 0 4px 14px rgba(0,0,0,0.12);
@@ -464,9 +468,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0;
+            padding: 0 20px;
         }
-        .style-toggle:hover { transform: scale(1.12) rotate(15deg); }
+        .style-toggle:hover { transform: scale(1.06); }
         .style-toggle:active { transform: scale(0.9); }
 
     </style>
@@ -750,7 +754,7 @@
         🚀 最後部署時間：<span id="update-time">讀取中...</span>
     </footer>
 
-    <button class="style-toggle" id="styleToggle" onclick="toggleUiStyle()" title="切換風格">⚡</button>
+    <button class="style-toggle" id="styleToggle" onclick="toggleUiStyle()" title="換成官網版">官網</button>
 
     <!-- iOS 加到主畫面引導橫幅 -->
     <div class="pwa-banner" id="pwaBanner">
@@ -781,10 +785,10 @@
 
         const API_URL = 'https://script.google.com/macros/s/AKfycbzWzh7mEl9wt7ehw7SWLQpwpJlbRB6AoDhSiFSex7YC2sp92ceICPct4AO64LiyN8lbPg/exec';
 
-        // ── 風格切換：跳到科技版 ──
+        // ── 風格切換：跳到官網版 ──
         function toggleUiStyle() {
-            localStorage.setItem('uiStyle', 'tech');
-            location.href = 'index-tech.html';
+            try { localStorage.setItem('uiStyle', 'official'); } catch (e) {}
+            location.href = 'index-official.html';
         }
 
         // ── PWA：iOS 加到主畫面引導 ──
