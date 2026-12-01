@@ -12,7 +12,7 @@
 - 使用者看得到的變動（網址、入口、按鈕、流程）同一個 commit 寫進 README；帳號、部署、設定寫進 MAINTENANCE.md；會讓使用者要動手的事寫進 README「常見問題」
 - 新增、改名、拿掉畫面：README「能做什麼」「使用說明」，以及〈黎明教會各系統功能一覽〉的「畫面」「功能一覽」分頁（使用者改不了就整理成清單給使用者）。README 的畫面標題要跟試算表「畫面」分頁括號前那段一字不差
 - 資料流向變了：改 `docs/data-flow.py` 再執行 `python docs/data-flow.py`，不要手改 SVG（畫法見 `~/.claude/rules/diagram-dataflow.md`）
-- 這是公開 repo：說明檔不寫電話、LINE ID、email；資料夾、試算表 ID 不寫進正文，非寫不可的集中在 MAINTENANCE.md「⚠️ 含機敏值」那一節
+- 這是公開 repo：說明檔不寫電話、LINE ID、email（帳號只寫 @ 前面那段）；資料夾、試算表 ID 不寫進正文，非寫不可的集中在 MAINTENANCE.md「⚠️ 含機敏值」那一節
 
 ## 改網頁
 
@@ -31,12 +31,12 @@
 - 🚨 **絕不在 `News` 目錄執行 `clasp push`、`clasp pull`**。照 MAINTENANCE.md「GAS 程式怎麼推」從遠端副本推，推之前比對遠端跟 git 的版本一致、`node --check 程式碼.js`
 - `.claspignore` 不要刪
 - 觸發器跑的是剛推上去的程式，推上去就生效，不用等部署
-- 部署只能用 `lmf@tjcedu.org`：推完請使用者在 GAS 網頁編輯器部署新版本，不要用別的帳號部署
+- 部署只能用教會帳號 `lmf`：推完請使用者在 GAS 網頁編輯器部署新版本，不要用別的帳號部署
 - GAS 和網頁都要改、而且新網頁要靠新 GAS 時：先推 GAS、使用者部署、用網址實測，再推網頁。順序反過來網站會壞
 
 ## 改列印 Worker（`worker/reports-pdf/`）
 
-- 推 GitHub 不會上線，要 `npm run deploy`（wrangler 登入 `c3012312@gmail.com`）；部署後用 `/pdf?n=4&debug=1` 確認
+- 推 GitHub 不會上線，要 `npm run deploy`（wrangler 登入 `c3012312`）；部署後用 `/pdf?n=4&debug=1` 確認
 - 換報告簡報檔要同時換 `reports.html` 的分享連結和 Worker 的 `EMBED_URL`
 
 ## 推送與上線
