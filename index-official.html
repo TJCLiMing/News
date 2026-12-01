@@ -138,7 +138,7 @@
         .qrs img { display: block; width: 168px; height: 168px; object-fit: contain; background: #fff; border: 1px solid var(--line); padding: 8px; margin-bottom: 6px; }
 
         /* ── 頁尾 ── */
-        footer { background: var(--navy-deep); color: #dbe4ec; padding-block: 44px; }
+        footer { background: var(--navy-deep); color: #dbe4ec; padding-block: 44px 88px; }
         .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
         footer .brand { color: #fff; } footer .brand small { color: #b9c7d4; }
         .links { display: flex; flex-wrap: wrap; gap: 2px 26px; }
@@ -147,6 +147,7 @@
         .stamp .acts { display: flex; flex-wrap: wrap; gap: 12px; }
         .stamp button { font: 500 1rem var(--sans); color: #fff; background: transparent; border: 1px solid #6d8399; border-radius: 6px; min-height: 48px; padding: 0 18px; cursor: pointer; }
         .stamp button:hover { background: #fff; color: var(--navy); }
+        .back { position: fixed; right: 18px; bottom: 18px; z-index: 50; width: 52px; height: 52px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: var(--navy); color: #fff; font: 700 1.3rem var(--sans); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
         .stamp button:disabled { opacity: .55; cursor: default; }
 
         @media (max-width: 900px) {
@@ -345,6 +346,8 @@
     </div>
 </footer>
 
+<button class="back" id="backBtn" type="button" title="換回可愛版" aria-label="換回可愛版">回</button>
+
 <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzWzh7mEl9wt7ehw7SWLQpwpJlbRB6AoDhSiFSex7YC2sp92ceICPct4AO64LiyN8lbPg/exec';
     const HOME_CACHE_KEY = 'homeDataCacheV1';   // 跟可愛版共用同一份快取
@@ -380,10 +383,13 @@
         if (id === 'top') window.scrollTo(0, 0); else $(id).scrollIntoView();
     });
 
-    $('styleBtn').addEventListener('click', () => {
+    // 在外殼的框裡直接換成首頁；單獨打開時進外殼
+    function backToCute() {
         try { localStorage.setItem('uiStyle', 'cute'); } catch (e) {}
-        location.href = 'index.html';   // 在外殼裡會換成 home.html；單獨打開時會進外殼
-    });
+        location.href = window.self !== window.top ? 'home.html' : 'index.html';
+    }
+    $('styleBtn').addEventListener('click', backToCute);
+    $('backBtn').addEventListener('click', backToCute);
 
     // ── 海報、安排表 ──
     let renderedJson = null, scrolled = false, gasTime = null, pageTime = null;
