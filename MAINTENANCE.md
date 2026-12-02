@@ -137,6 +137,7 @@
 | 友站：聚會紀錄與錄音 | `https://tjc-km.github.io/liming-meeting/` | 聚會紀錄系統（`01.Meeting`） | 框內 |
 | 友站：軟硬體說明 | `https://limingdocs.c3012312.workers.dev/#home` | 說明書（`04.LimingProject`） | 共用的外部分頁 |
 | 友站：A4 圖片列印 | `https://tjc-km.github.io/LimingUploader/print.html` | 黎明寶庫 | 框內 |
+| 友站：五線譜加簡譜 | `https://jianpu.liming-tjc.org/` | `staff2jianpu` repo（PDF 原稿譜自動加上簡譜） | 共用的外部分頁（2026-12-03 加入） |
 
 - 功能區的網址寫在三處（首頁的手機圖示、電腦卡片，官網版的服務項目），友站寫在兩處（首頁、官網版），換網址要全部改
 - **靜默失效**：對方改檔名、換網址不會有任何警告，點進去只會看到「找不到頁面」，要有人回報才知道
