@@ -17,6 +17,15 @@
     <meta name="apple-mobile-web-app-title" content="黎明教會">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <script>
+        // 2026-12-03：以前首頁右下角「官」圓鈕常被誤點，之前存的官網版一律重設回快捷功能首頁（每支手機只做一次）。
+        // 之後從首頁頁尾「切換成官網版」主動選的才會記住。home.html 也有同一段
+        try {
+            if (localStorage.getItem('uiStyleReset') !== '1') {
+                if (localStorage.getItem('uiStyle') === 'official') localStorage.removeItem('uiStyle');
+                localStorage.setItem('uiStyleReset', '1');
+            }
+        } catch (e) {}
+
         // 防止外殼被自己的 iframe 載入而層層疊套：
         // photos.html / schedule.html 的「← 首頁」指向 index.html，
         // 在外殼內點下去會落到這裡，直接換成內容頁即可。

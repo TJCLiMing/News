@@ -16,6 +16,12 @@
         // 科技版 2026-12-01 拿掉，以前選過的回到這一頁
         try {
             if (localStorage.getItem('uiStyle') === 'tech') localStorage.removeItem('uiStyle');
+            // 2026-12-03：以前右下角「官」圓鈕常被誤點，之前存的官網版一律重設回快捷功能首頁（每支手機只做一次）。
+            // 之後從頁尾「切換成官網版」主動選的才會記住。外殼 index.html 也有同一段
+            if (localStorage.getItem('uiStyleReset') !== '1') {
+                if (localStorage.getItem('uiStyle') === 'official') localStorage.removeItem('uiStyle');
+                localStorage.setItem('uiStyleReset', '1');
+            }
             // 只有單獨打開時才導向。在外殼裡會載入這一頁，是使用者按了返回鍵、「回」，
             // 或還開著的舊外殼按 🏠（它不認得官網版），再轉去官網版就會繞圈出不來
             if (localStorage.getItem('uiStyle') === 'official') {
@@ -453,31 +459,21 @@
         .refresh-btn.spinning svg { animation: refresh-spin 0.8s linear infinite; }
         @keyframes refresh-spin { to { transform: rotate(360deg); } }
 
-        /* ── 風格切換小按鈕 ── */
-        .style-toggle {
-            position: fixed;
-            bottom: 18px;
-            right: 18px;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            border: 2px solid #ffd6e0;
-            background: rgba(255,255,255,0.95);
-            color: #17324d;
+        /* ── 換成官網版：頁尾一行小字（2026-12-03 起）──
+           以前是右下角的「官」圓鈕，跟外殼的 🏠 同一個位置、又壓在功能按鈕上，常被誤點；
+           官網版目前不主推，入口刻意放低調 */
+        .style-switch { margin-top: 14px; }
+        .style-switch button {
+            background: none;
+            border: 0;
+            padding: 6px 10px;
             font-family: inherit;
-            font-size: 1.3rem;
-            font-weight: 700;
+            font-size: 0.8rem;
+            color: #b5b5b5;
+            text-decoration: underline;
             cursor: pointer;
-            z-index: 10000;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-            transition: transform 0.2s, box-shadow 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
         }
-        .style-toggle:hover { transform: scale(1.06); }
-        .style-toggle:active { transform: scale(0.9); }
+        .style-switch button:hover { color: var(--primary); }
 
     </style>
 </head>
@@ -766,9 +762,8 @@
             <button class="refresh-btn" id="refreshBtn" type="button" title="立即更新海報與安排表" aria-label="立即更新海報與安排表"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
         </div>
         🚀 最後部署時間：<span id="update-time">讀取中...</span>
+        <div class="style-switch"><button type="button" id="styleToggle" data-track="切換：官網版">切換成官網版</button></div>
     </footer>
-
-    <button class="style-toggle" id="styleToggle" onclick="toggleUiStyle()" title="換成官網版" aria-label="換成官網版">官</button>
 
     <!-- iOS 加到主畫面引導橫幅 -->
     <div class="pwa-banner" id="pwaBanner">
@@ -799,11 +794,14 @@
 
         const API_URL = 'https://script.google.com/macros/s/AKfycbzWzh7mEl9wt7ehw7SWLQpwpJlbRB6AoDhSiFSex7YC2sp92ceICPct4AO64LiyN8lbPg/exec';
 
-        // ── 風格切換：跳到官網版 ──
-        function toggleUiStyle() {
-            try { localStorage.setItem('uiStyle', 'official'); } catch (e) {}
+        // ── 風格切換：跳到官網版（入口在頁尾） ──
+        document.getElementById('styleToggle').addEventListener('click', function () {
+            try {
+                localStorage.setItem('uiStyle', 'official');
+                localStorage.setItem('uiStyleReset', '1');
+            } catch (e) {}
             location.href = 'index-official.html';
-        }
+        });
 
         // ── PWA：iOS 加到主畫面引導 ──
         // 按 ✕ 只「暫停」PWA_SNOOZE_DAYS 天，之後會再次提醒（想更頻繁就把天數改小）
