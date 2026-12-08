@@ -68,7 +68,7 @@
 | GitHub repo `TJCLiMing/News` | 擁有者 `TJCLiMing`；推送用 `TJC-KM`（有寫入權） | 網頁上線。commit 作者是 `TJCLiMing`（repo 的 `user.name`／`user.email`） |
 | Google Apps Script（整合平台後端） | 擁有者 `lmf` | 推送、建立版本、**部署** |
 | 同上 | 編輯者 `c3012312` | 只能推送，**不能部署** |
-| Cloudflare | `c3012312` | `liming-tjc.org` 的 DNS、列印 Worker、舊網域的流量統計 |
+| Cloudflare | `c3012312` | `liming-tjc.org` 的網域（購買、續約付費，見「網域到期與續約」）、DNS、列印 Worker、舊網域的流量統計 |
 | Wix | 使用者管理 | 舊網域 `li-ming-tjc.org` 的 DNS |
 
 > 🚨 **GAS 一定要用 `lmf` 部署。**
@@ -107,6 +107,25 @@
 網站名稱「黎明教會整合平台」（2026-10-13 前叫「黎明教會活動快報」）；手機主畫面圖示名稱「黎明教會」。
 
 > 🚨 `manifest.json` 的 `id` 維持 `liming-news`，不要改。改了已經加到主畫面的 App 會被當成另一個。
+
+### 網域到期與續約（2026-12-08 查）
+
+| 項目 | `liming-tjc.org` |
+|---|---|
+| 在哪裡買 | Cloudflare（跟 DNS 同一個帳號） |
+| 買的日期 | 2026-08-28 |
+| 到期 | **2027-08-28** |
+| 自動續約 | Cloudflare 預設開啟；🔧 開關要到後台確認 |
+| 付過的錢 | 只有一筆：2026-08-28 第一年 US$8.93 |
+| 續約大約多少 | 一年 US$11.76 左右，比第一年貴 |
+
+- 為什麼續約比較貴：Cloudflare 照批發價賣、不加價。.org 的批發價由註冊局 PIR 訂，2026-06-01 從 US$9.93 漲到 US$11.00，再加 ICANN 每年 US$0.20，原價 US$11.20；台灣加 5% 營業稅，約 US$11.76
+- 第一年 US$8.93 推算是優惠價 US$8.50 加 5% 營業稅（8.50 × 1.05 = 8.925），為什麼有優惠沒找到官方說明。.org 從 2019 年起沒有漲價上限，續約實際多少以當時的帳單為準
+- 🔧 怎麼看：Cloudflare 後台左邊「網域註冊」（Domain Registration）→「管理網域」（Manage Domains）→ `liming-tjc.org`，看到期日和自動續約開關；付過的錢、綁的信用卡在右上角帳號 →「帳單」（Billing）
+- 🔧 每年 7 月左右看一次：自動續約是開的、信用卡到 8 月底還有效
+- 🚨 沒續到的話，`liming-tjc.org` 和底下所有子網域一起打不開：整合平台、邀請卡（`invite.`）、查經邀請頁（`study.`）、五線譜加簡譜（`jianpu.`）、相簿分享短連結（`share.`）。手機主畫面的圖示、LINE 選單、發出去的連結全部失效
+- 不用登入也能查到期日和在哪裡買（公開的註冊資料）：`https://rdap.publicinterestregistry.org/rdap/domain/liming-tjc.org`
+- 舊網域 `li-ming-tjc.org` 在 Wix，2027-07-09 到期、已關閉自動續約，見下方「舊網域」一節
 
 ### 外面從哪裡連進來（改檔名、換網址前先看這裡）
 
