@@ -21,9 +21,9 @@
 - 新按鈕加 `data-track="前綴：名稱"`
 - 新頁面加 LINE 預覽的 og 標籤（見 MAINTENANCE.md「LINE 預覽卡片」）
 - 每次改靜態檔，`sw.js` 的 `VERSION` 加一
-- 改 `frame-nav.js`：7 個頁面引用的 `frame-nav.js?v=N` 一起加一；`EMBEDDABLE_HOSTS` 在 `frame-nav.js` 和 `index.html` 各一份，兩邊都改；會進到 Google Meet 的網站加進 `NEW_TAB_HOSTS`
+- 改 `frame-nav.js`：8 個頁面引用的 `frame-nav.js?v=N` 一起加一；`EMBEDDABLE_HOSTS` 在 `frame-nav.js` 和 `index.html` 各一份，兩邊都改；會進到 Google Meet 的網站加進 `NEW_TAB_HOSTS`
 - 自家頁面要開新分頁，`target="_blank"` 沒用，要 `e.preventDefault()` 再 `window.open`
-- 不能改檔名或刪除：`photos.html`、`schedule.html`（LINE 圖文選單直接連）、`prayer.html`（報告事項、禱告記錄板連）、`app.html`（舊連結）。`manifest.json` 的 `id`、`CNAME` 不能動
+- 不能改檔名或刪除：`photos.html`、`schedule.html`（LINE 圖文選單直接連）、`events.html`（要放進圖文選單）、`prayer.html`（報告事項、禱告記錄板連）、`app.html`（舊連結）。`manifest.json` 的 `id`、`CNAME` 不能動
 - 畫面設計以手機、LINE 內建瀏覽器為主，使用者多是長輩
 - 改完用本機 http 伺服器預覽（`python -m http.server`），不能直接開檔案
 

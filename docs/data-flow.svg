@@ -8,7 +8,7 @@
 </defs>
 <rect x="0" y="0" width="1510" height="1276" fill="#fbfbfd" stroke="#d7dae0" rx="8"/>
 <text x="30" y="40" font-size="20" font-weight="700" fill="#1a1d24">黎明教會整合平台 liming-tjc.org：資料流程</text>
-<text x="30" y="63" font-size="13" fill="#5c6270">六個畫面：整合平台首頁、月份安排表單頁、活動相簿、報告事項、代禱事項維護頁、年度海報總覽　｜　藍＝海報與安排表　綠＝相簿　金＝報告事項（簡報、代禱）　灰＝統計、設定、暫存</text>
+<text x="30" y="63" font-size="13" fill="#5c6270">七個畫面：整合平台首頁、月份安排表單頁、活動海報單頁、活動相簿、報告事項、代禱事項維護頁、年度海報總覽　｜　藍＝海報與安排表　綠＝相簿　金＝報告事項（簡報、代禱）　灰＝統計、設定、暫存</text>
 <text x="30" y="88" font-size="13" font-weight="700" fill="#1a1d24">怎麼看：</text>
 <text x="92" y="88" font-size="13" fill="#5c6270"><tspan font-weight="700" fill="#1a1d24">順著箭頭看（左 → 右）：</tspan>左邊的檔案、設定經過哪些處理，最後出現在哪個畫面</text>
 <text x="92" y="108" font-size="13" fill="#5c6270"><tspan font-weight="700" fill="#1a1d24">逆著箭頭看（右 → 左）：</tspan>畫面上某一項是從哪裡來的，不對時要去哪裡改</text>
@@ -173,32 +173,33 @@
 <text x="1164" y="263" font-size="12.5" fill="#4a5164">資料更新於 ← 快取建立時間；↻ 立刻重掃</text>
 <text x="1164" y="282" font-size="12.5" fill="#4a5164">最後部署時間 ← DEPLOY_TIME、網頁發布時間</text>
 <text x="1164" y="301" font-size="12.5" fill="#4a5164">快捷功能、好友連結 ← 寫在網頁裡</text>
-<rect x="1150" y="344" width="330" height="92" fill="#ffffff" stroke="#7c9cc4" stroke-width="1.6" rx="7"/>
-<rect x="1150" y="344" width="330" height="30" fill="#7c9cc4" rx="7"/>
-<rect x="1150" y="366" width="330" height="8" fill="#7c9cc4"/>
-<text x="1164" y="364" font-size="14.5" font-weight="700" fill="#ffffff">月份安排表單頁</text>
-<text x="1164" y="392" font-size="12.5" fill="#4a5164">schedule.html・LINE 圖文選單 E</text>
-<text x="1164" y="411" font-size="12.5" fill="#4a5164">月份安排表 ← GAS 快取</text>
-<rect x="1150" y="454" width="330" height="187" fill="#ffffff" stroke="#7fa87f" stroke-width="1.6" rx="7"/>
-<rect x="1150" y="454" width="330" height="30" fill="#7fa87f" rx="7"/>
-<rect x="1150" y="476" width="330" height="8" fill="#7fa87f"/>
-<text x="1164" y="474" font-size="14.5" font-weight="700" fill="#ffffff">活動相簿</text>
-<text x="1164" y="502" font-size="12.5" fill="#4a5164">photos.html・LINE 圖文選單 F</text>
-<text x="1164" y="521" font-size="12.5" fill="#4a5164">相簿清單、照片 ← photos-data.json</text>
-<text x="1164" y="540" font-size="12.5" fill="#4a5164">最近 24 小時的變動 ← 相簿資料夾</text>
-<text x="1164" y="559" font-size="12.5" fill="#4a5164">　GAS 即時讀，補上快照之後的變動</text>
-<text x="1164" y="578" font-size="12.5" fill="#4a5164">💬 心得 ← 心得試算表</text>
-<text x="1164" y="597" font-size="12.5" fill="#4a5164">🔗 上傳連結：複製黎明寶庫短網址</text>
-<text x="1164" y="616" font-size="12.5" fill="#4a5164">🔗 分享相簿：複製本頁連結</text>
-<rect x="1150" y="659" width="330" height="149" fill="#ffffff" stroke="#c9a15c" stroke-width="1.6" rx="7"/>
-<rect x="1150" y="659" width="330" height="30" fill="#c9a15c" rx="7"/>
-<rect x="1150" y="681" width="330" height="8" fill="#c9a15c"/>
-<text x="1164" y="679" font-size="14.5" font-weight="700" fill="#ffffff">報告事項</text>
-<text x="1164" y="707" font-size="12.5" fill="#4a5164">reports.html・首頁、官網版</text>
-<text x="1164" y="726" font-size="12.5" fill="#4a5164">打開簡報 → OneDrive（不經後端）</text>
-<text x="1164" y="745" font-size="12.5" fill="#4a5164">選頁列印 reports-select.html</text>
-<text x="1164" y="764" font-size="12.5" fill="#4a5164">　縮圖、PDF ← 列印 Worker</text>
-<text x="1164" y="783" font-size="12.5" fill="#4a5164">代禱事項「編輯」「列印」→ 代禱事項維護頁</text>
+<rect x="1150" y="338" width="330" height="111" fill="#ffffff" stroke="#7c9cc4" stroke-width="1.6" rx="7"/>
+<rect x="1150" y="338" width="330" height="30" fill="#7c9cc4" rx="7"/>
+<rect x="1150" y="360" width="330" height="8" fill="#7c9cc4"/>
+<text x="1164" y="358" font-size="14.5" font-weight="700" fill="#ffffff">月份安排表單頁、活動海報單頁</text>
+<text x="1164" y="386" font-size="12.5" fill="#4a5164">schedule.html・LINE 圖文選單 E</text>
+<text x="1164" y="405" font-size="12.5" fill="#4a5164">events.html・要放進圖文選單</text>
+<text x="1164" y="424" font-size="12.5" fill="#4a5164">安排表、海報 ← GAS 快取</text>
+<rect x="1150" y="462" width="330" height="187" fill="#ffffff" stroke="#7fa87f" stroke-width="1.6" rx="7"/>
+<rect x="1150" y="462" width="330" height="30" fill="#7fa87f" rx="7"/>
+<rect x="1150" y="484" width="330" height="8" fill="#7fa87f"/>
+<text x="1164" y="482" font-size="14.5" font-weight="700" fill="#ffffff">活動相簿</text>
+<text x="1164" y="510" font-size="12.5" fill="#4a5164">photos.html・LINE 圖文選單 F</text>
+<text x="1164" y="529" font-size="12.5" fill="#4a5164">相簿清單、照片 ← photos-data.json</text>
+<text x="1164" y="548" font-size="12.5" fill="#4a5164">最近 24 小時的變動 ← 相簿資料夾</text>
+<text x="1164" y="567" font-size="12.5" fill="#4a5164">　GAS 即時讀，補上快照之後的變動</text>
+<text x="1164" y="586" font-size="12.5" fill="#4a5164">💬 心得 ← 心得試算表</text>
+<text x="1164" y="605" font-size="12.5" fill="#4a5164">🔗 上傳連結：複製黎明寶庫短網址</text>
+<text x="1164" y="624" font-size="12.5" fill="#4a5164">🔗 分享相簿：複製本頁連結</text>
+<rect x="1150" y="662" width="330" height="149" fill="#ffffff" stroke="#c9a15c" stroke-width="1.6" rx="7"/>
+<rect x="1150" y="662" width="330" height="30" fill="#c9a15c" rx="7"/>
+<rect x="1150" y="684" width="330" height="8" fill="#c9a15c"/>
+<text x="1164" y="682" font-size="14.5" font-weight="700" fill="#ffffff">報告事項</text>
+<text x="1164" y="710" font-size="12.5" fill="#4a5164">reports.html・首頁、官網版</text>
+<text x="1164" y="729" font-size="12.5" fill="#4a5164">打開簡報 → OneDrive（不經後端）</text>
+<text x="1164" y="748" font-size="12.5" fill="#4a5164">選頁列印 reports-select.html</text>
+<text x="1164" y="767" font-size="12.5" fill="#4a5164">　縮圖、PDF ← 列印 Worker</text>
+<text x="1164" y="786" font-size="12.5" fill="#4a5164">代禱事項「編輯」「列印」→ 代禱事項維護頁</text>
 <rect x="1150" y="852" width="330" height="130" fill="#ffffff" stroke="#c9a15c" stroke-width="1.6" rx="7"/>
 <rect x="1150" y="852" width="330" height="30" fill="#c9a15c" rx="7"/>
 <rect x="1150" y="874" width="330" height="8" fill="#c9a15c"/>
@@ -223,7 +224,7 @@
 <path d="M1060 300 L1150 300" fill="none" stroke="#7c9cc4" stroke-width="1.8" marker-end="url(#ab)"/>
 <text x="1098.5" y="294" font-size="11.5" fill="#7c9cc4" font-weight="700" text-anchor="middle">海報、安排表</text>
 <path d="M1060 395 L1150 395" fill="none" stroke="#7c9cc4" stroke-width="1.8" marker-end="url(#ab)"/>
-<text x="1098.5" y="389" font-size="11.5" fill="#7c9cc4" font-weight="700" text-anchor="middle">安排表</text>
+<text x="1098.5" y="389" font-size="11.5" fill="#7c9cc4" font-weight="700" text-anchor="middle">海報、安排表</text>
 <path d="M300 480 L380 480" fill="none" stroke="#7fa87f" stroke-width="1.8" marker-end="url(#ag)"/>
 <text x="333.5" y="474" font-size="11.5" fill="#7fa87f" font-weight="700" text-anchor="middle">照片清單</text>
 <path d="M710 500 L790 500" fill="none" stroke="#7fa87f" stroke-width="1.8" marker-end="url(#ag)"/>
@@ -252,8 +253,8 @@
 <text x="333.5" y="1104" font-size="11.5" fill="#8b93a6" font-weight="700" text-anchor="middle">按鈕名稱</text>
 <path d="M710 1085 L790 1085" fill="none" stroke="#8b93a6" stroke-width="1.8" marker-end="url(#ay)"/>
 <text x="743.5" y="1079" font-size="11.5" fill="#8b93a6" font-weight="700" text-anchor="middle">一列紀錄</text>
-<path d="M1440 808 L1440 852" fill="none" stroke="#c9a15c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ao)"/>
-<text x="1432" y="834" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="end">編輯、列印</text>
+<path d="M1440 811 L1440 852" fill="none" stroke="#c9a15c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ao)"/>
+<text x="1432" y="835" font-size="11.5" fill="#c9a15c" font-weight="700" text-anchor="end">編輯、列印</text>
 </g>
 <text x="30" y="1228" font-size="12" fill="#5c6270">實線＝系統自動流動　虛線＝人按按鈕或連結　✎＝管理同工可以直接改的地方　機敏值（資料夾／試算表 ID、部署 ID）不在圖上，見 GAS 的指令碼屬性</text>
 <text x="30" y="1250" font-size="12" fill="#5c6270">沒畫成方塊的頁：index.html（外殼，框住其他頁）、app.html（舊網址轉址）　圖片、照片由瀏覽器直接向雲端硬碟載入，沒畫箭頭</text>

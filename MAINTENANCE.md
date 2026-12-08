@@ -118,11 +118,12 @@
 | 圖文選單 D | 中區網站 `central.tjc.org.tw` |
 | 圖文選單 E | 月份安排表單頁 `https://liming-tjc.org/schedule.html` |
 | 圖文選單 F | 活動相簿 `https://liming-tjc.org/photos.html` |
+| 準備放進圖文選單或其他公開的地方（2026-12-08 做好，還沒放） | 活動海報單頁 `https://liming-tjc.org/events.html` |
 | 禱告記錄板「維護 ↗」 | 代禱事項維護頁 `https://liming-tjc.org/prayer` |
 | 舊網址 | `tjcliming.github.io/News/…`（GitHub 自動轉址）、`li-ming-tjc.org/…`（轉址頁，見下方） |
 
 圖文選單是使用者 2026-10-14 提供的設定，E、F 在 2026-10-21 確認已改成新網域；實際網址以 LINE Official Account Manager 後台為準。
-所以 `photos.html`、`schedule.html`、`prayer.html`、`app.html`（舊連結轉址）都**不能改檔名或刪除**。
+所以 `photos.html`、`schedule.html`、`events.html`、`prayer.html`、`app.html`（舊連結轉址）都**不能改檔名或刪除**。
 
 ### 首頁連到其他自建系統（對方改檔名、換網址時，這裡要跟著改）
 
@@ -145,7 +146,7 @@
 
 ### LINE 預覽卡片
 
-貼到 LINE 出現的標題、說明、圖示，寫在各頁最上面的 og 標籤（2026-12-01 起）：首頁（`index.html`）、官網版、月份安排表單頁、活動相簿、年度海報總覽、報告事項、代禱事項維護頁。
+貼到 LINE 出現的標題、說明、圖示，寫在各頁最上面的 og 標籤（2026-12-01 起）：首頁（`index.html`）、官網版、月份安排表單頁、活動海報單頁、活動相簿、年度海報總覽、報告事項、代禱事項維護頁。
 
 - 沒寫說明的話，LINE 會拿頁面上的字。以前首頁是外殼，只有 ↻ 🏠，卡片的說明就變成兩個符號（使用者發現）；其他頁可能會出現「載入中」之類的字
 - 說明不要放會變的內容：LINE 會記住第一次抓到的樣子，之後不會更新。改了要看新的，網址後面加 `?v=2` 再貼一次
@@ -249,7 +250,7 @@
 
 ### 整合平台首頁
 
-- **海報檔名**開頭要是日期：`2026-05-03 活動名稱` 或 `20260503…`。首頁只顯示今天到三個月後的海報，照日期排；檔名沒有日期的不會出現
+- **海報檔名**開頭要是日期：`2026-05-03 活動名稱` 或 `20260503…`。首頁和活動海報單頁只顯示今天到三個月後的海報，照日期排；檔名沒有日期的不會出現
 - **安排表檔名**要有年月：`2026-11 安排表名稱`。首頁和月份安排表單頁顯示這個月和下個月的
 - 海報、安排表可以透過 LINE 小幫手或黎明寶庫上傳到資料夾
 - **海報有三層快取**，所以新增後最多約 5 分鐘才出現：
@@ -291,6 +292,13 @@
   - 2026-11-15 試過按下去先開「複製連結／前往上傳／取消」小窗，使用者看過後決定只要複製，同一天拿掉
 - **🔗 分享相簿**複製本頁網址 `photos.html#資料夾ID`（使用者決定保留）。LINE 預覽卡片每一本都是固定的「黎明相簿」，不會顯示相簿名稱；剪貼簿被擋時也沒有退路
 - 同名的相簿會出現兩本（例：資料夾被建了兩次），到雲端硬碟刪掉或改名其中一本
+
+### 活動海報單頁
+
+- 讀的是跟首頁同一份 `?mode=api` 快取，海報跟首頁「精彩活動海報」一樣；「最新」、點圖開原檔的規則也跟首頁一樣，改一邊要記得改另一邊
+- 手機裡的暫存也跟首頁共用（`homeDataCacheV1`），看過首頁的人打開這頁會先秒開
+- 沒有 ↻ 重新整理鈕：剛放的海報等不及 5 分鐘，到首頁頁尾按 ↻
+- 2026-12-08 新增。為什麼：使用者原話「要放進官方 LINE 下方的選單或其他比較公開的地方」。放進去以後就**不能改檔名**
 
 ### 年度海報總覽
 
@@ -411,6 +419,7 @@ liming-tjc.org/        → index.html（外殼，全螢幕 iframe）
 | `index-official.html` | 官網版首頁 | 跟 `home.html` 同步。可以直接分享這個網址，有自己的 LINE 預覽（og 標籤寫在檔案裡） |
 | `index-tech.html` | 以前的科技版，現在只剩轉址 | 不要刪，有人可能存了這個網址 |
 | `schedule.html` | 月份安排表單頁 | 圖文選單 E 直接連，不能改檔名 |
+| `events.html` | 活動海報單頁 | 要放進圖文選單或其他公開的地方，不能改檔名 |
 | `photos.html` | 活動相簿 | 圖文選單 F 直接連，不能改檔名 |
 | `posters.html` | 年度海報總覽 | |
 | `reports.html` | 報告事項 | |
@@ -463,7 +472,7 @@ liming-tjc.org/        → index.html（外殼，全螢幕 iframe）
 | 圖片 | 快取優先，**所以改了要升版本** |
 | 跨網域（GAS、Google Fonts、tjc-km、OneDrive、Worker） | 完全不攔截 |
 
-改 `frame-nav.js` 時，同時把頁面引用的 `frame-nav.js?v=N` 加一（`home.html`、`index-official.html`、`photos.html`、`posters.html`、`reports.html`、`reports-select.html`、`schedule.html` 共 7 處）。還在用舊版 Service Worker 的手機會先拿快取裡的舊 JS，換網址才能讓他們第一次打開就拿到新版。
+改 `frame-nav.js` 時，同時把頁面引用的 `frame-nav.js?v=N` 加一（`home.html`、`index-official.html`、`photos.html`、`posters.html`、`reports.html`、`reports-select.html`、`schedule.html`、`events.html` 共 8 處）。還在用舊版 Service Worker 的手機會先拿快取裡的舊 JS，換網址才能讓他們第一次打開就拿到新版。
 
 ## 加到主畫面的圖示 [程式]
 
@@ -510,7 +519,7 @@ clasp push
 
 | 呼叫 | 誰在用 | 讀寫什麼 |
 |---|---|---|
-| `?mode=api` | 首頁、官網版、月份安排表單頁 | 讀快取（海報＋安排表） |
+| `?mode=api` | 首頁、官網版、月份安排表單頁、活動海報單頁 | 讀快取（海報＋安排表） |
 | `?mode=refresh` | 首頁頁尾的 ↻ | 重掃海報、安排表，覆蓋快取（60 秒內一次） |
 | `?mode=getFolderFiles` | 年度海報總覽 | 即時讀海報資料夾（一律用 `POSTER_FOLDER_ID`，網址帶的 folderId 不理會） |
 | `?mode=photos` | GitHub Actions | 掃相簿資料夾，回整份相簿清單（約 60 秒） |

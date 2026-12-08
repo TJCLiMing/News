@@ -67,7 +67,7 @@ for mid, c in [('ab', BLUE), ('ag', GREEN), ('ao', GOLD), ('ay', GRAY)]:
 add('</defs>')
 add(f'<rect x="0" y="0" width="{W}" height="{H}" fill="#fbfbfd" stroke="#d7dae0" rx="8"/>')
 add('<text x="30" y="40" font-size="20" font-weight="700" fill="#1a1d24">黎明教會整合平台 liming-tjc.org：資料流程</text>')
-add('<text x="30" y="63" font-size="13" fill="#5c6270">六個畫面：整合平台首頁、月份安排表單頁、活動相簿、報告事項、代禱事項維護頁、年度海報總覽　｜　'
+add('<text x="30" y="63" font-size="13" fill="#5c6270">七個畫面：整合平台首頁、月份安排表單頁、活動海報單頁、活動相簿、報告事項、代禱事項維護頁、年度海報總覽　｜　'
     '藍＝海報與安排表　綠＝相簿　金＝報告事項（簡報、代禱）　灰＝統計、設定、暫存</text>')
 add('<text x="30" y="88" font-size="13" font-weight="700" fill="#1a1d24">怎麼看：</text>')
 add('<text x="92" y="88" font-size="13" fill="#5c6270"><tspan font-weight="700" fill="#1a1d24">順著箭頭看（左 → 右）：</tspan>'
@@ -189,10 +189,11 @@ box('D首頁', 'D', DX, 120, DW, '整合平台首頁（可愛版、官網版）'
     '資料更新於 ← 快取建立時間；↻ 立刻重掃',
     '最後部署時間 ← DEPLOY_TIME、網頁發布時間',
     '快捷功能、好友連結 ← 寫在網頁裡'], BLUE)
-box('D安排表', 'D', DX, 344, DW, '月份安排表單頁', [
+box('D安排表', 'D', DX, 338, DW, '月份安排表單頁、活動海報單頁', [
     'schedule.html・LINE 圖文選單 E',
-    '月份安排表 ← GAS 快取'], BLUE)
-box('D相簿', 'D', DX, 454, DW, '活動相簿', [
+    'events.html・要放進圖文選單',
+    '安排表、海報 ← GAS 快取'], BLUE)
+box('D相簿', 'D', DX, 462, DW, '活動相簿', [
     'photos.html・LINE 圖文選單 F',
     '相簿清單、照片 ← photos-data.json',
     '最近 24 小時的變動 ← 相簿資料夾',
@@ -200,7 +201,7 @@ box('D相簿', 'D', DX, 454, DW, '活動相簿', [
     '💬 心得 ← 心得試算表',
     '🔗 上傳連結：複製黎明寶庫短網址',
     '🔗 分享相簿：複製本頁連結'], GREEN)
-box('D報告', 'D', DX, 659, DW, '報告事項', [
+box('D報告', 'D', DX, 662, DW, '報告事項', [
     'reports.html・首頁、官網版',
     '打開簡報 → OneDrive（不經後端）',
     '選頁列印 reports-select.html',
@@ -222,7 +223,7 @@ box('D海報', 'D', DX, 1000, DW, '年度海報總覽', [
 link('A海報', 'B快取', 320, BLUE, '檔案清單')
 link('B快取', 'C快取', 350, BLUE, '檔案清單')
 link('C快取', 'D首頁', 300, BLUE, '海報、安排表')
-link('C快取', 'D安排表', 395, BLUE, '安排表')
+link('C快取', 'D安排表', 395, BLUE, '海報、安排表')
 
 link('A相簿', 'B相簿', 480, GREEN, '照片清單')
 link('B相簿', 'C相簿', 500, GREEN, '相簿清單')

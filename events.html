@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>黎明教會活動海報</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="黎明教會活動海報">
+    <meta property="og:description" content="接下來三個月的活動海報">
+    <meta property="og:image" content="https://liming-tjc.org/icon-512.png">
+    <link rel="icon" type="image/png" href="logo_10th.png">
+    <script src="frame-nav.js?v=4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF92A9;
+            --text: #4D4D4D;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #FFF5F5 0%, #F0F7FF 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-top: 20px;
+        }
+        header h1 {
+            font-size: 1.8rem;
+            color: var(--text);
+            font-weight: 700;
+        }
+        header h1::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+            margin: 8px auto 0;
+        }
+        header p {
+            margin-top: 10px;
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 960px;
+        }
+
+        .top-links {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        .back-link {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 0.88rem;
+        }
+        .back-link:hover { color: var(--primary); }
+        .year-link {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #e56a8c;
+            text-decoration: none;
+            border: 2px solid #ffd6e0;
+            background: #fff;
+            border-radius: 999px;
+            padding: 6px 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .card {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            border: 3px solid #FFF;
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.05);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.2s;
+        }
+        .card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .card:hover {
+            box-shadow: 8px 8px 0px rgba(255,146,169,0.2);
+        }
+
+        .badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 1;
+            background: var(--primary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 15px;
+            font-weight: 700;
+        }
+
+        .img-container {
+            width: 100%;
+            overflow: hidden;
+        }
+        .img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s;
+        }
+        .card:hover .img-container img { transform: scale(1.02); }
+
+        .info {
+            padding: 14px 16px;
+        }
+        .info h3 {
+            font-size: 1.1rem;
+            color: var(--text);
+            font-weight: 700;
+        }
+        .info small {
+            display: block;
+            margin-top: 4px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        #loading {
+            text-align: center;
+            padding: 40px;
+            color: #aaa;
+            font-size: 1rem;
+        }
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: #999;
+            padding: 40px 0;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            color: #bbb;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎉 精彩活動海報</h1>
+            <p>接下來三個月的活動</p>
+        </header>
+        <div class="top-links">
+            <a href="index.html" class="back-link">← 首頁</a>
+            <a href="posters.html" class="year-link">📅 年度總覽</a>
+        </div>
+        <div id="loading">✨ 正在載入活動海報...</div>
+        <div class="grid" id="posterGrid"></div>
+    </div>
+    <footer>
+        資料更新於 <span id="data-time">讀取中...</span>
+    </footer>
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzWzh7mEl9wt7ehw7SWLQpwpJlbRB6AoDhSiFSex7YC2sp92ceICPct4AO64LiyN8lbPg/exec';
+        // 跟首頁共用同一份快取（?mode=api 的回應），首頁看過的話這裡秒開
+        const HOME_CACHE_KEY = 'homeDataCacheV1';
+
+        // LINE 強制跳轉
+        (function() {
+            var ua = navigator.userAgent;
+            if (ua.indexOf('Line') > -1 && window.location.href.indexOf('openExternalBrowser=1') === -1) {
+                var url = window.location.href;
+                window.location.href = url + (url.indexOf('?') > -1 ? '&' : '?') + 'openExternalBrowser=1';
+            }
+        })();
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('is-visible');
+            });
+        }, { threshold: 0.1 });
+
+        function escHtml(s) {
+            return String(s).replace(/[&<>"']/g, c =>
+                ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        // 「資料更新於」：今天只顯示時間，不是今天就加上日期（跟首頁頁尾一樣）
+        function showDataTime(cachedAt) {
+            const el = document.getElementById('data-time');
+            if (!cachedAt) return;
+            const [day, time] = cachedAt.split(' ');
+            const d = new Date();
+            const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            el.textContent = day === today ? time : day.slice(5).replace('-', '/') + ' ' + time;
+        }
+
+        let renderedJson = null;   // 已畫出來的海報，資料沒變就不重畫
+
+        function applyData(data) {
+            if (data.status === 'error') {
+                if (renderedJson === null) document.getElementById('loading').textContent = '❌ 發生錯誤：' + data.message;
+                return;
+            }
+            showDataTime(data.cachedAt);
+            const json = JSON.stringify(data.posters || []);
+            if (json === renderedJson) return;
+            const instant = renderedJson !== null;   // 第二次畫的時候不重播進場動畫
+            renderedJson = json;
+            document.getElementById('loading').style.display = 'none';
+            renderPosters(data.posters || [], instant);
+        }
+
+        // 海報卡片：跟首頁「精彩活動海報」同一套規則（10 天內的加「最新」、點圖打開原始圖檔）
+        function renderPosters(items, instant) {
+            const grid = document.getElementById('posterGrid');
+            grid.innerHTML = '';
+            if (!items.length) {
+                grid.innerHTML = '<p class="empty">目前沒有接下來的活動海報</p>';
+                return;
+            }
+            const now = new Date();
+            items.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = instant ? 'card is-visible' : 'card';
+                if (!instant) div.style.transitionDelay = (index * 0.1) + 's';
+
+                const fileDate = new Date(item.name.substring(0, 10));
+                const diffDays = (fileDate - now) / 86400000;
+                const badge = diffDays >= 0 && diffDays <= 10 ? '<div class="badge">最新</div>' : '';
+
+                const imgUrl = `https://lh3.googleusercontent.com/d/${item.id}=w1000`;
+                const rawUrl = 'https://drive.google.com/uc?export=view&id=' + item.id;
+                const cleanTitle = item.name.replace(/^\d{4}-?\d{2}-?\d{2}/, '').replace(/^[ _]+/, '').split('.')[0];
+
+                div.innerHTML = `
+                    ${badge}
+                    <div class="img-container">
+                        <a href="${rawUrl}" target="_blank">
+                            <img src="${imgUrl}" alt="${escHtml(cleanTitle)}" loading="lazy">
+                        </a>
+                    </div>
+                    <div class="info">
+                        <h3>${escHtml(cleanTitle || item.name.split('.')[0])}</h3>
+                        <small>📅 ${escHtml(item.name.substring(0, 10))}</small>
+                    </div>
+                `;
+                grid.appendChild(div);
+                if (!instant) observer.observe(div);
+            });
+        }
+
+        // 先用首頁存的快取秒開，再向 GAS 拿最新的
+        try {
+            const cached = JSON.parse(localStorage.getItem(HOME_CACHE_KEY) || 'null');
+            if (cached && cached.status !== 'error') applyData(cached);
+        } catch (e) { /* 快取壞掉就當沒有 */ }
+
+        fetch(API_URL + '?mode=api')
+            .then(r => r.json())
+            .then(data => {
+                applyData(data);
+                if (data.status !== 'error') {
+                    try { localStorage.setItem(HOME_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+                }
+            })
+            .catch(err => {
+                if (renderedJson === null) document.getElementById('loading').textContent = '❌ 無法連線：' + err.message;
+            });
+    </script>
+</body>
+</html>
