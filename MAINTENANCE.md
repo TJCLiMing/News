@@ -528,7 +528,20 @@ clasp status
 clasp push
 ```
 
-推完照「GAS 部署」用網頁編輯器部署。用 clasp 部署也可以（`clasp version` → `clasp deploy --versionNumber X --deploymentId <主要部署 ID>`），但要先把 clasp 切到 `lmf`；`clasp login` 在瀏覽器只登入一個帳號時不會跳選擇畫面，很容易以為切換了其實沒有，部署前一定要用 `clasp show-authorized-user` 確認。
+推完照「GAS 部署」用網頁編輯器部署。也可以用 clasp 部署（clasp 3 起），不用登出原本的帳號：用 `-u lmf` 把 `lmf` 的授權另外存一份，之後每個指令都加 `-u lmf`（2026-12-16 改檔名功能就是這樣部署的）。
+
+```bash
+clasp -u lmf login                 # 只要做一次；瀏覽器要選 lmf
+clasp -u lmf show-authorized-user  # 一定要看到 lmf 才往下做
+clasp -u lmf version "說明"        # 會回 Created version N
+clasp -u lmf redeploy <主要部署 ID> -V N -d "說明"
+clasp -u lmf deployments           # 主要部署要指到 @N
+```
+
+- `clasp login` 在瀏覽器只登入一個帳號時不會跳選擇畫面，很容易以為登入的是 `lmf` 其實不是，所以部署前一定要 `show-authorized-user`
+- 剛 `redeploy` 完幾秒內，`deployments` 可能還顯示舊版號，等幾秒再看一次
+- 用 `-u lmf` 的話，上面的 `clone`、`status`、`push` 也可以都加 `-u lmf`，整個流程只用 `lmf`
+- clasp 部署不會更新頁尾的「最後部署時間」，要的話照「GAS 部署」第 4 步在編輯器執行 `setDeployTime`
 
 - ⚠️ **`.claspignore` 不要刪**：少了它，`frame-nav.js`、`sw.js` 也會被推上 GAS。這兩個檔最外層直接用了 `window`／`self`／`document`，GAS 載入時會出錯，**整個後端會掛掉**。它是最後一道防線
 - ⚠️ **不要用 `clasp pull`**：會用 GAS 上的版本蓋掉本機的 `程式碼.js`
