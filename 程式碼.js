@@ -468,6 +468,7 @@ function doPost(e) {
   }
   if (req.action === 'prayerGet')  return prayerJson_(prayerGet_());
   if (req.action === 'prayerSave') return prayerJson_(prayerSave_(req.changes || {}));
+  if (req.action === 'mediaRename') return prayerJson_(mediaRename_(req));
   if (req.action === 'track')      return prayerJson_(trackClick_(req));
   return prayerJson_({ status: 'error', message: '未知的 action' });
 }
@@ -658,4 +659,104 @@ function prayerSave_(changes) {
 
 function prayerJson_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ════════════════════════════════════════════════════════════
+ * 媒體清單改名（聖經播放軟體 WorshipApp 的「媒體清單維護」使用）
+ *
+ * POST，body 為 JSON：
+ *   { action: 'mediaRename', sheetId, changes: [{ driveId, link, time, oldName, newName }] }
+ *
+ * sheetId 是 LINE 小幫手的「連結紀錄」試算表（WorshipApp 設定裡的媒體清單 ID）。
+ * 只改「連結紀錄」分頁的 G 欄（儲存檔名），其他欄不動。
+ * 上傳的檔案用 I 欄雲端檔案 ID 找列；Canva／YouTube 沒有 ID，用 D 欄連結，同一個連結有好幾列再比 A 欄時間。
+ * 找不到那一列、或 G 欄已經不是 oldName（打開畫面之後有人改過），整批都不寫，回 CONFLICT。
+ * changes 是空的：只確認打得開試算表（WorshipApp 開維護畫面時順便叫醒 GAS）。
+ * 部署 GAS 的帳號要有這張試算表的編輯權限。
+ * ════════════════════════════════════════════════════════════ */
+
+const MEDIA_SHEET_NAME = '連結紀錄';
+// 要跟 WorshipApp 的 MediaEditRow.MaxLength 一樣
+const MEDIA_NAME_MAX = 150;
+
+function mediaRename_(req) {
+  const sheetId = String(req.sheetId || '').trim();
+  if (!/^[A-Za-z0-9_-]{20,}$/.test(sheetId)) return { status: 'error', message: '媒體清單試算表 ID 不對' };
+
+  let sheet;
+  try {
+    sheet = SpreadsheetApp.openById(sheetId).getSheetByName(MEDIA_SHEET_NAME);
+  } catch (err) {
+    return { status: 'error', message: '打不開媒體清單試算表：' + String(err) };
+  }
+  if (!sheet) return { status: 'error', message: '試算表裡沒有「' + MEDIA_SHEET_NAME + '」分頁' };
+  const header = sheet.getRange(1, 1, 1, 9).getDisplayValues()[0];
+  if (String(header[3]).trim() !== '連結' || String(header[6]).trim() !== '儲存檔名') {
+    return { status: 'error', message: '「' + MEDIA_SHEET_NAME + '」的欄位跟預期的不一樣（D 欄要是「連結」、G 欄要是「儲存檔名」）' };
+  }
+
+  const changes = Array.isArray(req.changes) ? req.changes : [];
+  if (changes.length === 0) return { status: 'success', updated: 0 };
+
+  // 內容驗證（不相信前端）
+  for (const c of changes) {
+    const name = String((c && c.newName) || '').trim();
+    if (!name || Array.from(name).length > MEDIA_NAME_MAX || /[\r\n]/.test(name)) {
+      return { status: 'error', message: '檔名空白、超過 ' + MEDIA_NAME_MAX + ' 個字或有換行' };
+    }
+  }
+
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return { status: 'error', message: '其他人正在儲存，請稍後再試' };
+  try {
+    const last = sheet.getLastRow();
+    const rows = last < 2 ? [] : sheet.getRange(2, 1, last - 1, 9).getDisplayValues();
+    const cell = (r, col) => String(r[col]).trim();
+
+    const targets = [];
+    const conflicts = [];
+    changes.forEach(c => {
+      const driveId = String(c.driveId || '').trim();
+      const link = String(c.link || '').trim();
+      const time = String(c.time || '').trim();
+      const oldName = String(c.oldName || '').trim();
+
+      let found = [];
+      rows.forEach((r, i) => {
+        const hit = driveId ? cell(r, 8) === driveId : (link !== '' && cell(r, 3) === link);
+        if (hit) found.push(i);
+      });
+      if (found.length > 1) {
+        const byTime = found.filter(i => cell(rows[i], 0) === time);
+        if (byTime.length) found = byTime;
+      }
+      if (found.length > 1) {
+        const byName = found.filter(i => cell(rows[i], 6) === oldName);
+        if (byName.length) found = byName;
+      }
+
+      if (!found.length || cell(rows[found[0]], 6) !== oldName) {
+        conflicts.push(oldName || link || driveId);
+        return;
+      }
+      targets.push({ row: found[0] + 2, name: String(c.newName).trim() });
+    });
+
+    if (conflicts.length) return { status: 'error', code: 'CONFLICT', names: conflicts };
+
+    // 先設成純文字，避免「1-2」之類被試算表自動轉成日期
+    targets.forEach(t => sheet.getRange(t.row, 7).setNumberFormat('@').setValue(t.name));
+    SpreadsheetApp.flush();
+
+    Logger.log('[mediaRename] 更新 ' + targets.length + ' 筆');
+    return { status: 'success', updated: targets.length };
+  } catch (err) {
+    const text = String(err);
+    if (/permission|權限/i.test(text)) {
+      return { status: 'error', message: '整合平台的 GAS 沒有權限修改媒體清單試算表，請把「連結紀錄」試算表共用給部署 GAS 的帳號（編輯者）' };
+    }
+    return { status: 'error', message: text };
+  } finally {
+    lock.releaseLock();
+  }
 }
