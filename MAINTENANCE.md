@@ -558,7 +558,7 @@ clasp -u lmf deployments           # 主要部署要指到 @N
 | `?mode=getTodayModified` | 活動相簿 | 名稱含今天日期、或最近 24 小時有變動的相簿（含檔案） |
 | `?mode=getComments`、`?mode=addComment` | 活動相簿、聚會紀錄系統 | 讀、寫心得試算表 |
 | `POST prayerGet`、`POST prayerSave` | 代禱事項維護頁、聖經播放軟體的代禱事項維護 | 讀、寫「02.代禱事項」 |
-| `POST mediaRename` | 聖經播放軟體的媒體清單維護 | 改 LINE 小幫手「連結紀錄」試算表的 G 欄（儲存檔名），見「媒體清單改名的程式」 |
+| `POST mediaUpdate`、`POST mediaRename` | 聖經播放軟體的媒體清單維護 | 改 LINE 小幫手「連結紀錄」試算表的 G 欄（儲存檔名）、H 欄（使用日期），見「媒體清單維護的程式」 |
 | `POST track` | `track.js` | 寫點擊統計 |
 | 不帶 `mode` | 舊的 GAS 網址、書籤 | 回傳 GAS 上改版前的舊首頁 |
 
@@ -620,14 +620,17 @@ npx wrangler whoami  # 確認登入的帳號
 - **版面照寬度切換**（2026-10-25）：手機（< 768px）上方頁籤，一次看一類；平板、電腦（≥ 768px，`html.wide`）四類排成兩欄（近期｜長期／事工｜經文），各區塊有標題、筆數、未儲存黃點，儲存列一次存所有改過的分類。768px 跟首頁切換手機／電腦版的寬度一致；被其他網站嵌入時照嵌入框的寬度決定
 - **兩種排法用同一套程式畫**（`render()` → `sectionHtml()` → `listHtml()`／`verseHtml()`），手機只畫目前那一類、寬螢幕畫四類。按鈕靠外層 `[data-cat]` 判斷是哪一類，不看目前頁籤。**新增功能改這幾個函式，手機和平板電腦自動同步，不要另寫一份**
 
-## 媒體清單改名的程式 [程式]
+## 媒體清單維護的程式 [程式]
 
-聖經播放軟體（WorshipApp）簡報工具的「✏ 維護」用它改清單上的檔名（2026-12-16 加）。WorshipApp 用設定裡的「代禱事項儲存網址」呼叫，跟代禱事項維護同一個部署，不用登入。
+聖經播放軟體（WorshipApp）簡報工具的「✏ 維護」用它改清單上的檔名（2026-12-16 加）和使用日期（2026-12-19 加）。WorshipApp 用設定裡的「代禱事項儲存網址」呼叫，跟代禱事項維護同一個部署，不用登入。
 
-- 後端 `程式碼.js` 的 `doPost`（`action: mediaRename`，`mediaRename_()`）
-- 只改「連結紀錄」分頁的 G 欄。試算表 ID 由 WorshipApp 帶過來，程式會先確認分頁名稱和 D、G 欄標題（「連結」「儲存檔名」），對不上就不寫
+- 後端 `程式碼.js` 的 `doPost`（`action: mediaUpdate`，`mediaUpdate_()`）。舊版 WorshipApp 送的 `action: mediaRename` 也交給 `mediaUpdate_()`，沒帶日期就只改檔名
+- 只改「連結紀錄」分頁的 G 欄（檔名）、H 欄（使用日期）。試算表 ID 由 WorshipApp 帶過來，程式會先確認分頁名稱和 D、G、H 欄標題（「連結」「儲存檔名」「使用日期」），對不上就不寫
 - 上傳的檔案用 I 欄雲端檔案 ID 找列；Canva／YouTube 用 D 欄連結，同一個連結有好幾列再比 A 欄時間
-- 找不到那一列、或 G 欄已經不是打開畫面時的名字（別人改過），整批都不寫，回 `CONFLICT`
+- 檔名跟原本一樣就不寫 G 欄；`newDate`（`yyyy-MM-dd`）空的就不寫 H 欄
+- H 欄寫成真的日期（試算表時區那天 0 點），格式 `yyyy/M/d`，跟 LINE 小幫手寫的一樣
+- 找不到那一列、G 欄已經不是打開畫面時的名字、或要改日期但 H 欄已經不是打開畫面時那天（別人改過），整批都不寫，回 `CONFLICT`
+- 🚨 WorshipApp 從 2026-12-19 這版起只送 `mediaUpdate`：**這裡要先部署，WorshipApp 才能發布新版**，不然舊的部署回「未知的 action」，WorshipApp 連改檔名都存不了
 - 檔名最多 150 個字，要跟 WorshipApp 的 `MediaEditRow.MaxLength` 一起改
 - 🔧 `lmf` 要有「連結紀錄」試算表的編輯權限（試算表是 LINE 小幫手的，要另外共用）。**沒共用的話**：WorshipApp 存檔時顯示「整合平台的 GAS 沒有權限修改媒體清單試算表」，其他功能不受影響
 
