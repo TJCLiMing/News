@@ -200,7 +200,7 @@
 | `PRAYER_SHEET_ID` | （選填）代禱事項試算表 | 沒設定：用程式裡預設的「02.代禱事項」 |
 | `TRACK_SHEET_ID` | （選填）點擊統計試算表 | 沒設定：用程式裡預設的「各功能點擊次頻率」 |
 | `DEPLOY_TIME` | 頁尾「最後部署時間」的 GAS 部分，執行 `setDeployTime` 更新 | 沒設定：頁尾只看網頁發布時間 |
-| `QRCODE_FILE_ID`、`HELPER_QRCODE_FILE_ID` | 官方帳號、小幫手的 QR Code 圖檔 | 目前網頁沒用到：QR Code 圖檔直接放在 repo（`官方LineQR.png`、`小幫手QRCode.png`） |
+| `QRCODE_FILE_ID`、`HELPER_QRCODE_FILE_ID` | 官方帳號、小幫手的 QR Code 圖檔 | 目前網頁沒用到：QR Code 圖檔直接放在 repo（`官方LineQR.png`、`小幫手QRCode.png`、`臉書QRCode.png`） |
 | `CACHED_DATA`、`CACHED_AT` | 海報、安排表的快取和建立時間，程式自動寫入 | 🚨 不要手動改 |
 
 ### 寫在網頁、程式裡的設定
